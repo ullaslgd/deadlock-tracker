@@ -21,25 +21,25 @@ const categories = [
   {
     title: "Heroes",
     description: "Discover every hero and their abilities.",
-    image: "/images/heroes.jpg",
+    image: "/images/category-heroes.webp",
     href: "/heroes",
   },
   {
     title: "Builds",
     description: "Find powerful builds and strategies.",
-    image: "/images/builds.jpg",
+    image: "/images/category-builds.webp",
     href: "/builds",
   },
   {
     title: "Items",
     description: "Explore weapons, vitality and spirit.",
-    image: "/images/items.jpg",
+    image: "/images/category-items.webp",
     href: "/items",
   },
   {
     title: "Guides",
     description: "Learn mechanics and master the game.",
-    image: "/images/guides.jpg",
+    image: "/images/category-guides.webp",
     href: "/guides",
   },
 ];
@@ -48,16 +48,19 @@ const newsCategories = [
   {
     title: "Patch Notes",
     description: "Official game updates and patch details.",
+    href: "/news?category=patch-notes",
     icon: FileText,
   },
   {
     title: "Balance Changes",
     description: "Hero buffs, nerfs and item adjustments.",
+    href: "/news?category=balance-changes",
     icon: Scale,
   },
   {
     title: "Recent Updates",
     description: "New features and announcements.",
+    href: "/news?category=recent-updates",
     icon: Clock,
   },
 ];
@@ -81,12 +84,12 @@ export default function Home() {
           <Link href="/news" className="hover:text-white">News</Link>
         </div>
 
-        <Link
+        <a
           href="/api/auth/steam"
           className="rounded-lg bg-[#183B67] px-5 py-3 text-sm font-semibold transition hover:bg-[#244f85]"
         >
           Sign in with Steam
-        </Link>
+        </a>
       </nav>
 
       {/* HERO BANNER */}
@@ -392,7 +395,7 @@ export default function Home() {
 
             return (
               <Link
-                href="/news"
+                href={news.href}
                 key={news.title}
                 className="group relative flex min-h-[190px] flex-col justify-end overflow-hidden rounded-xl border border-white/10 bg-[#111] p-7 transition hover:border-purple-500/50"
               >

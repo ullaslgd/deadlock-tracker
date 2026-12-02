@@ -1,27 +1,14 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { randomBytes } from "crypto";
-
-
+import { resolveAuthBaseUrl } from "@/lib/auth";
 
 export async function GET(request: NextRequest) {
-  const appUrl = process.env.APP_URL;
+  const baseUrl = resolveAuthBaseUrl(request);
 
-  if (!appUrl) {
+  if (!baseUrl) {
     return NextResponse.json(
-      { error: "APP_URL is not configured" },
-      { status: 500 }
-    );
-  }
-
-  const baseUrl = new URL(appUrl);
-
-  if (
-    baseUrl.protocol !== "http:" &&
-    baseUrl.protocol !== "https:"
-  ) {
-    return NextResponse.json(
-      { error: "Invalid APP_URL" },
+      { error: "APP_URL is not configured or invalid" },
       { status: 500 }
     );
   }

@@ -2,11 +2,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { RelyingParty } from "openid";
 import { prisma } from "@/lib/prisma";
-import { createSession } from "@/lib/auth";
+import {
+  createSessionRecord,
+  resolveAuthBaseUrl,
+  SESSION_COOKIE_NAME,
+} from "@/lib/auth";
 
 export async function GET(request: NextRequest) {
   try {
-    const appUrl = process.env.APP_URL;
+    const baseUrl = resolveAuthBaseUrl(request);
 
     const stateFromUrl =
       request.nextUrl.searchParams.get("state");
@@ -15,7 +19,7 @@ export async function GET(request: NextRequest) {
       request.cookies.get("steam_login_state")?.value;
 
     if (
-      !appUrl ||
+      !baseUrl ||
       !stateFromUrl ||
       !stateFromCookie ||
       stateFromUrl !== stateFromCookie
@@ -25,8 +29,6 @@ export async function GET(request: NextRequest) {
         { status: 400 }
       );
     }
-
-    const baseUrl = new URL(appUrl);
 
     const expectedReturnUrl = new URL(
       "/api/auth/steam/callback",
@@ -69,12 +71,17 @@ export async function GET(request: NextRequest) {
       []
     );
 
+    const verificationUrl = new URL(
+      `${request.nextUrl.pathname}${request.nextUrl.search}`,
+      baseUrl
+    ).toString();
+
     const result = await new Promise<{
       authenticated: boolean;
       claimedIdentifier?: string;
     }>((resolve, reject) => {
       relyingParty.verifyAssertion(
-        request.url,
+        verificationUrl,
         (error, response) => {
           if (error || !response) {
             reject(error ?? new Error("Missing OpenID response"));
@@ -125,11 +132,19 @@ export async function GET(request: NextRequest) {
       },
     });
 
+    const { token, expiresAt } = await createSessionRecord(user.id);
+
     const response = NextResponse.redirect(
       new URL("/dashboard", baseUrl)
     );
 
-    await createSession(user.id);
+    response.cookies.set(SESSION_COOKIE_NAME, token, {
+      httpOnly: true,
+      secure: baseUrl.protocol === "https:",
+      sameSite: "lax",
+      path: "/",
+      expires: expiresAt,
+    });
 
     response.cookies.delete("steam_login_state");
 
