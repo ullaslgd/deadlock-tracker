@@ -102,15 +102,39 @@ function formatRank(rankInfo?: RankInfo): string | null {
   return rankInfo.subrank ? `${tierName} ${rankInfo.subrank}` : tierName;
 }
 
+let cachedUpgradeItems: { data: UpgradeItem[]; expiresAt: number } | null = null;
+
 async function fetchJson<T>(url: string, revalidateSeconds: number): Promise<T> {
-  const response = await fetch(url, {
-    next: { revalidate: revalidateSeconds },
-    signal: AbortSignal.timeout(15000),
-  });
-  if (!response.ok) {
-    throw new Error(`Deadlock API returned ${response.status}`);
+  let lastError: unknown;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const response = await fetch(url, {
+        ...(revalidateSeconds > 0
+          ? { next: { revalidate: revalidateSeconds } }
+          : { cache: "no-store" }),
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!response.ok) {
+        throw new Error(`Deadlock API returned ${response.status}`);
+      }
+      return response.json();
+    } catch (error) {
+      lastError = error;
+    }
   }
-  return response.json();
+  throw lastError;
+}
+
+async function getUpgradeItems(): Promise<UpgradeItem[]> {
+  if (cachedUpgradeItems && cachedUpgradeItems.expiresAt > Date.now()) {
+    return cachedUpgradeItems.data;
+  }
+  const items = await fetchJson<UpgradeItem[]>(
+    `${API_BASE}/assets/items/by-type/upgrade`,
+    0
+  );
+  cachedUpgradeItems = { data: items, expiresAt: Date.now() + 30 * 60 * 1000 };
+  return items;
 }
 
 export async function GET(request: NextRequest) {
@@ -129,9 +153,14 @@ export async function GET(request: NextRequest) {
     sortParam === "favorites" ? "favorites" : "weekly_favorites";
   const langParam = request.nextUrl.searchParams.get("lang");
   const englishFirst = langParam !== "all";
+  const requestedLimit = Number(request.nextUrl.searchParams.get("limit"));
+  const buildLimit =
+    Number.isInteger(requestedLimit) && requestedLimit >= 6 && requestedLimit <= 30
+      ? requestedLimit
+      : 24;
 
   try {
-    const baseQuery = `hero_id=${heroId}&only_latest=true&sort_by=${sortBy}&sort_direction=desc&limit=6`;
+    const baseQuery = `hero_id=${heroId}&only_latest=true&sort_by=${sortBy}&sort_direction=desc&limit=${buildLimit}`;
 
     let rows = englishFirst
       ? await fetchJson<RawBuildRow[]>(
@@ -140,8 +169,8 @@ export async function GET(request: NextRequest) {
         )
       : await fetchJson<RawBuildRow[]>(`${API_BASE}/builds?${baseQuery}`, 900);
 
-    // Ensure up to 6 builds per hero even if fewer than 6 English builds exist.
-    if (englishFirst && rows.length < 6) {
+    // Ensure up to buildLimit builds per hero even if fewer English builds exist.
+    if (englishFirst && rows.length < buildLimit) {
       const globalRows = await fetchJson<RawBuildRow[]>(
         `${API_BASE}/builds?${baseQuery}`,
         900
@@ -152,9 +181,9 @@ export async function GET(request: NextRequest) {
           rows.push(candidate);
           seen.add(candidate.hero_build.hero_build_id);
         }
-        if (rows.length >= 6) break;
+        if (rows.length >= buildLimit) break;
       }
-      rows = rows.slice(0, 6);
+      rows = rows.slice(0, buildLimit);
     }
 
     if (rows.length === 0) {
@@ -166,7 +195,7 @@ export async function GET(request: NextRequest) {
     ];
 
     const [itemsList, profiles, ranks] = await Promise.all([
-      fetchJson<UpgradeItem[]>(`${API_BASE}/assets/items/by-type/upgrade`, 3600),
+      getUpgradeItems(),
       fetchJson<SteamProfile[]>(
         `${API_BASE}/players/steam?account_ids=${authorIds.join(",")}`,
         3600

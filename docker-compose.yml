@@ -1,22 +1,49 @@
-
 services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: deadlock-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-deadlock}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-deadlock_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-deadlock_codex}
+    volumes:
+      - deadlock_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-deadlock} -d ${POSTGRES_DB:-deadlock_codex}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
   web:
     build:
       context: .
       dockerfile: Dockerfile
-
     image: deadlock-codex:latest
     container_name: deadlock-codex
-
     restart: unless-stopped
-
     ports:
       - "3000:3000"
-
     env_file:
-      - .env
-
+      - path: .env
+        required: false
     environment:
       NODE_ENV: production
       PORT: 3000
       HOSTNAME: "0.0.0.0"
+      DATABASE_URL: postgresql://${POSTGRES_USER:-deadlock}:${POSTGRES_PASSWORD:-deadlock_dev_password}@postgres:5432/${POSTGRES_DB:-deadlock_codex}
+      DIRECT_URL: postgresql://${POSTGRES_USER:-deadlock}:${POSTGRES_PASSWORD:-deadlock_dev_password}@postgres:5432/${POSTGRES_DB:-deadlock_codex}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:3000/ >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+
+volumes:
+  deadlock_pgdata:

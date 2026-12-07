@@ -1,471 +1,503 @@
-
 import Link from "next/link";
 import {
-  Users,
-  Swords,
-  Package,
-  BookOpen,
   ArrowRight,
-  ArrowUpRight,
-  Search,
-  ChartNoAxesCombined,
+  BarChart3,
   BrainCircuit,
-  ScrollText,
-  Newspaper,
-  FileText,
-  Scale,
+  Calculator,
+  ChevronRight,
   Clock,
+  FileText,
+  Map as MapIcon,
+  Scale,
+  ScrollText,
+  Search,
+  Sparkles,
+  Swords,
 } from "lucide-react";
+import CodexShell from "./components/CodexShell";
+import HomeTopHeroes from "./components/HomeTopHeroes";
 
 const categories = [
   {
     title: "Heroes",
-    description: "Discover every hero and their abilities.",
+    subtitle: "Roster & Abilities",
     image: "/images/category-heroes.webp",
     href: "/heroes",
+    stat: "44+",
+    label: "Heroes",
   },
   {
     title: "Builds",
-    description: "Find powerful builds and strategies.",
+    subtitle: "Top Meta Loadouts",
     image: "/images/category-builds.webp",
     href: "/builds",
+    stat: "Top 24",
+    label: "Per Hero",
   },
   {
     title: "Items",
-    description: "Explore weapons, vitality and spirit.",
+    subtitle: "Weapon & Spirit",
     image: "/images/category-items.webp",
     href: "/items",
+    stat: "Shop",
+    label: "Upgrades",
   },
   {
     title: "Guides",
-    description: "Learn mechanics and master the game.",
+    subtitle: "Laning & Macro",
     image: "/images/category-guides.webp",
     href: "/guides",
+    stat: "Pro",
+    label: "Tactics",
   },
 ];
 
 const newsCategories = [
   {
     title: "Patch Notes",
-    description: "Official game updates and patch details.",
+    subtitle: "Official game updates & changes",
     href: "/news?category=patch-notes",
     icon: FileText,
+    active: true,
   },
   {
     title: "Balance Changes",
-    description: "Hero buffs, nerfs and item adjustments.",
+    subtitle: "Hero buffs, nerfs & item tweaks",
     href: "/news?category=balance-changes",
     icon: Scale,
+    active: false,
   },
   {
     title: "Recent Updates",
-    description: "New features and announcements.",
+    subtitle: "New features & announcements",
     href: "/news?category=recent-updates",
     icon: Clock,
+    active: false,
+  },
+  {
+    title: "Game Lore",
+    subtitle: "Characters, factions & secrets",
+    href: "/lore",
+    icon: ScrollText,
+    active: false,
   },
 ];
 
 export default function Home() {
   return (
-    <main className="min-h-screen overflow-hidden bg-black text-white">
+    <CodexShell activeNav="home">
+      <div className="grid gap-6 xl:grid-cols-[1fr_340px] xl:items-stretch">
+        {/* MAIN CENTER BENTO COLUMN */}
+        <div className="flex flex-col gap-6">
+          {/* HERO FEATURE BANNER — NATURAL DEADLOCK ARTWORK (NO BLUE TINT) */}
+          <section className="relative overflow-hidden rounded-3xl border border-slate-800 bg-[#0F131D] p-7 text-white shadow-xl md:p-9">
+            <div
+              className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-85"
+              style={{ backgroundImage: "url('/images/deadlock-bg.jpg')" }}
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B0F19]/95 via-[#0B0F19]/75 to-transparent" />
 
-      {/* NAVBAR */}
-      <nav className="sticky top-0 z-50 flex h-20 items-center justify-between border-b border-white/10 bg-black/90 px-6 backdrop-blur-xl md:px-16">
-
-        <Link href="/" className="text-xl font-black tracking-wider">
-          DEADLOCK <span className="text-purple-400">CODEX</span>
-        </Link>
-
-        <div className="hidden gap-8 text-sm text-gray-400 md:flex">
-          <Link href="/heroes" className="hover:text-white">Heroes</Link>
-          <Link href="/builds" className="hover:text-white">Builds</Link>
-          <Link href="/items" className="hover:text-white">Items</Link>
-          <Link href="/guides" className="hover:text-white">Guides</Link>
-          <Link href="/news" className="hover:text-white">News</Link>
-        </div>
-
-        <a
-          href="/api/auth/steam"
-          className="rounded-lg bg-[#183B67] px-5 py-3 text-sm font-semibold transition hover:bg-[#244f85]"
-        >
-          Sign in with Steam
-        </a>
-      </nav>
-
-      {/* HERO BANNER */}
-      <section className="relative flex min-h-[580px] items-center overflow-hidden px-6 md:px-16">
-
-        <div className="absolute inset-0 bg-[url('/images/deadlock-bg.jpg')] bg-cover bg-center opacity-50" />
-
-        <div className="absolute inset-0 z-10 bg-gradient-to-r from-black via-black/80 to-transparent" />
-
-        <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/70 via-transparent to-black/20" />
-
-        <div className="relative z-20 max-w-2xl py-24">
-
-          <p className="mb-5 text-sm font-semibold tracking-[0.35em] text-purple-400">
-            THE ULTIMATE DEADLOCK COMPANION
-          </p>
-
-          <h1 className="text-5xl font-black leading-tight md:text-7xl">
-            MASTER THE
-            <br />
-            STREETS.
-            <br />
-            <span className="text-purple-400">MASTER DEADLOCK.</span>
-          </h1>
-
-          <p className="mt-7 max-w-lg text-lg leading-8 text-gray-400">
-            Explore heroes, discover powerful builds, understand
-            every item and learn everything about Deadlock.
-          </p>
-
-          <div className="mt-9 flex flex-wrap gap-4">
-            <Link
-              href="/heroes"
-              className="flex items-center gap-3 rounded-lg bg-[#183B67] px-7 py-4 font-semibold transition hover:bg-[#244f85]"
-            >
-              Explore Heroes
-              <ArrowRight size={18} />
-            </Link>
-
-            <Link
-              href="/guides"
-              className="rounded-lg border border-white/20 px-7 py-4 font-semibold hover:bg-white/10"
-            >
-              Explore Guides
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* MAIN CATEGORIES */}
-      <section className="px-6 py-20 md:px-16">
-
-        <div className="mb-10">
-          <p className="text-xs font-bold tracking-[0.3em] text-purple-400">
-            EXPLORE THE CODEX
-          </p>
-
-          <h2 className="mt-3 text-3xl font-black">
-            Everything Deadlock.
-          </h2>
-
-          <p className="mt-3 text-gray-500">
-            Your complete Deadlock encyclopedia.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-
-          {categories.map((category) => (
-            <Link
-              key={category.title}
-              href={category.href}
-              className="group relative flex h-64 overflow-hidden rounded-xl border border-white/10 bg-[#111] transition duration-300 hover:-translate-y-1 hover:border-purple-500/60"
-            >
-              <div
-                className="absolute inset-0 bg-cover bg-center transition duration-700 group-hover:scale-110"
-                style={{
-                  backgroundImage: `url('${category.image}')`,
-                }}
-              />
-
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/65 to-black/15 transition group-hover:via-black/50" />
-
-              <div className="relative z-10 mt-auto w-full p-6">
-                <h3 className="text-2xl font-black uppercase tracking-wide">
-                  {category.title}
-                </h3>
-
-                <p className="mt-2 text-sm text-gray-300">
-                  {category.description}
-                </p>
-
-                <div className="mt-4 flex items-center gap-2 text-sm text-purple-300">
-                  Explore <ArrowRight size={16} />
-                </div>
-              </div>
-            </Link>
-          ))}
-
-        </div>
-      </section>
-
-      {/* PLAYER TRACKER */}
-      <section className="px-6 pb-20 md:px-16">
-
-        <div
-          className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#101010] bg-cover bg-center"
-          style={{ backgroundImage: "url('/images/tracker.jpg')" }}
-        >
-
-          <div className="absolute inset-0 bg-black/80" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/75 to-purple-950/30" />
-
-          <div className="relative z-10 grid items-center gap-10 p-8 md:grid-cols-2 md:p-12">
-
-            <div>
-              <div className="flex items-center gap-3 text-purple-400">
-                <ChartNoAxesCombined size={22} />
-                <p className="text-xs font-bold tracking-[0.3em]">
-                  PLAYER TRACKER
-                </p>
+            <div className="relative z-10 max-w-xl">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/40 px-3.5 py-1 text-[11px] font-bold backdrop-blur-sm">
+                <Sparkles size={13} className="text-[#FFE11D]" />
+                The Ultimate Deadlock Companion
               </div>
 
-              <h2 className="mt-5 text-3xl font-black md:text-4xl">
-                Know your game.
+              <h1 className="mt-4 text-3xl font-black leading-tight tracking-tight md:text-5xl">
+                Master The Streets.
                 <br />
-                <span className="text-purple-400">Track your progress.</span>
-              </h2>
+                Master Deadlock.
+              </h1>
 
-              <p className="mt-5 max-w-md leading-7 text-gray-300">
-                Search Deadlock players and explore their performance,
-                match history and hero statistics.
+              <p className="mt-3 max-w-md text-sm leading-6 text-slate-200">
+                Build real-time 1v6 match counter loadouts, scout players by
+                Deadlock ID or Steam username, and get AI coaching from your
+                live stats.
               </p>
 
-              <Link
-                href="/players"
-                className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-purple-400 hover:text-purple-300"
-              >
-                Open Player Tracker
-                <ArrowRight size={17} />
-              </Link>
-            </div>
-
-            <div className="rounded-xl border border-white/15 bg-black/75 p-6 backdrop-blur-md">
-
-              <p className="text-sm font-bold">Find a player</p>
-
-              <p className="mt-2 text-xs text-gray-400">
-                Enter a SteamID64 or Steam profile URL.
-              </p>
-
-              <form action="/players" method="GET" className="mt-6">
-
-                <div className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/5 px-4">
-                  <Search size={18} className="shrink-0 text-gray-400" />
-
-                  <input
-                    type="text"
-                    name="steamId"
-                    required
-                    placeholder="Enter Steam ID..."
-                    className="w-full bg-transparent py-4 text-sm text-white outline-none placeholder:text-gray-500"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-[#183B67] py-4 text-sm font-semibold transition hover:bg-[#244f85]"
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <Link
+                  href="/match-builder"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#FFE11D] px-6 py-3 text-xs font-extrabold text-[#111827] shadow-md transition hover:brightness-95"
                 >
-                  Search Player
-                  <ArrowRight size={17} />
-                </button>
+                  <Swords size={15} />
+                  Build For Your Match
+                </Link>
 
-              </form>
-
-              <p className="mt-4 text-center text-[10px] text-gray-500">
-                PLAYER DATA SUBJECT TO API AVAILABILITY
-              </p>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* AI COACH */}
-      <section className="px-6 pb-20 md:px-16">
-
-        <div
-          className="relative overflow-hidden rounded-2xl border border-purple-500/20 bg-[#100c16] bg-cover bg-center"
-          style={{ backgroundImage: "url('/images/ai-coach.jpg')" }}
-        >
-
-          <div className="absolute inset-0 bg-black/80" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/75 to-purple-950/40" />
-
-          <div className="relative z-10 flex flex-col justify-between gap-8 p-8 md:flex-row md:items-center md:p-12">
-
-            <div className="max-w-xl">
-              <div className="flex items-center gap-3 text-purple-400">
-                <BrainCircuit size={23} />
-                <p className="text-xs font-bold tracking-[0.3em]">
-                  CODEX AI
-                </p>
+                <Link
+                  href="/ai-coach"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/40 px-5 py-3 text-xs font-bold text-white backdrop-blur-sm transition hover:bg-white/15"
+                >
+                  <BrainCircuit size={15} />
+                  Explore AI Coach
+                </Link>
               </div>
-
-              <h2 className="mt-5 text-3xl font-black md:text-4xl">
-                Play smarter.
-                <br />
-                <span className="text-purple-400">Not just harder.</span>
-              </h2>
-
-              <p className="mt-5 leading-7 text-gray-300">
-                Analyze your matches, identify mistakes and
-                discover ways to improve your gameplay with
-                AI-powered coaching.
-              </p>
             </div>
+          </section>
 
-            <Link
-              href="/ai-coach"
-              className="inline-flex shrink-0 items-center justify-center gap-3 rounded-lg bg-purple-600 px-7 py-4 font-semibold transition hover:bg-purple-500"
-            >
-              Explore AI Coach
-              <ArrowRight size={18} />
-            </Link>
+          {/* TOP HEROES ROW (3 CARDS) */}
+          <HomeTopHeroes />
 
-          </div>
-        </div>
-      </section>
+          {/* CODEX AI COACH SPOTLIGHT CARD */}
+          <section className="overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-[#131A2A] md:p-5">
+            <div className="relative overflow-hidden rounded-2xl bg-[#0B0F19]">
+              <div
+                className="absolute inset-0 bg-cover bg-center opacity-55"
+                style={{ backgroundImage: "url('/images/ai-coach.jpg')" }}
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0B0F19]/95 via-[#0B0F19]/75 to-transparent" />
 
-      {/* GAME LORE */}
-      <section className="px-6 pb-20 md:px-16">
-
-        <div
-          className="relative min-h-[350px] overflow-hidden rounded-2xl border border-white/10 bg-cover bg-center"
-          style={{ backgroundImage: "url('/images/lore.jpg')" }}
-        >
-
-          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/75 to-black/20" />
-
-          <div className="relative z-10 max-w-2xl p-8 md:p-14">
-
-            <div className="flex items-center gap-3 text-purple-400">
-              <ScrollText size={22} />
-              <p className="text-xs font-bold tracking-[0.3em]">
-                THE WORLD OF DEADLOCK
-              </p>
-            </div>
-
-            <h2 className="mt-6 text-3xl font-black md:text-5xl">
-              Every hero has a story.
-              <br />
-              <span className="text-purple-400">Every story has a secret.</span>
-            </h2>
-
-            <p className="mt-5 leading-7 text-gray-300">
-              Discover the characters, factions, supernatural
-              forces and mysterious world behind Deadlock.
-            </p>
-
-            <Link
-              href="/lore"
-              className="mt-8 inline-flex items-center gap-3 rounded-lg border border-white/30 px-6 py-4 font-semibold transition hover:bg-white/10"
-            >
-              Explore Game Lore
-              <ArrowRight size={18} />
-            </Link>
-
-          </div>
-        </div>
-      </section>
-
-      {/* NEWS AND UPDATES */}
-      <section className="px-6 pb-24 md:px-16">
-
-        <div className="mb-10 flex items-end justify-between">
-          <div>
-            <p className="text-xs font-bold tracking-[0.3em] text-purple-400">
-              STAY INFORMED
-            </p>
-
-            <h2 className="mt-3 text-3xl font-black">
-              News & Updates.
-            </h2>
-
-            <p className="mt-3 text-gray-500">
-              Keep up with everything happening in Deadlock.
-            </p>
-          </div>
-
-          <Link
-            href="/news"
-            className="hidden items-center gap-2 text-sm text-purple-400 hover:text-purple-300 sm:flex"
-          >
-            All news <ArrowRight size={16} />
-          </Link>
-        </div>
-
-        <div className="grid gap-5 md:grid-cols-3">
-
-          {newsCategories.map((news) => {
-            const Icon = news.icon;
-
-            return (
-              <Link
-                href={news.href}
-                key={news.title}
-                className="group relative flex min-h-[190px] flex-col justify-end overflow-hidden rounded-xl border border-white/10 bg-[#111] p-7 transition hover:border-purple-500/50"
-              >
-                <div className="absolute inset-0 bg-gradient-to-t from-purple-950/30 to-transparent opacity-0 transition group-hover:opacity-100" />
-
-                <div className="relative z-10">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-purple-500/10 text-purple-400">
-                    <Icon size={23} />
+              <div className="relative z-10 flex flex-col justify-between gap-6 p-6 md:flex-row md:items-center md:p-8">
+                <div className="max-w-lg text-white">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-[#3B7BFA] px-3 py-1 text-[11px] font-bold">
+                    <BrainCircuit size={13} />
+                    CODEX AI COACH
                   </div>
 
-                  <h3 className="mt-6 text-lg font-bold">
-                    {news.title}
-                  </h3>
+                  <h2 className="mt-4 text-2xl font-black md:text-3xl">
+                    Play smarter. Not just harder.
+                  </h2>
 
-                  <p className="mt-3 text-sm leading-6 text-gray-400">
-                    {news.description}
+                  <p className="mt-2 text-xs leading-6 text-slate-300 md:text-sm">
+                    Chat with an AI coach powered by your real Deadlock matches
+                    to boost souls/min, cut deaths, and find heroes that fit
+                    your playstyle.
                   </p>
+                </div>
 
-                  <div className="mt-5 flex items-center gap-2 text-sm text-purple-400">
-                    Read updates
-                    <ArrowRight size={16} />
+                <div className="flex flex-col items-start gap-3 md:items-end">
+                  <div className="flex gap-2">
+                    <div className="rounded-xl border border-white/10 bg-black/45 px-3 py-2 text-center text-white backdrop-blur-sm">
+                      <p className="text-sm font-black text-[#FFE11D]">Souls</p>
+                      <p className="text-[10px] text-slate-300">Economy</p>
+                    </div>
+                    <div className="rounded-xl border border-white/10 bg-black/45 px-3 py-2 text-center text-white backdrop-blur-sm">
+                      <p className="text-sm font-black text-[#60A5FA]">Fit %</p>
+                      <p className="text-[10px] text-slate-300">Heroes</p>
+                    </div>
+                    <div className="rounded-xl border border-white/10 bg-black/45 px-3 py-2 text-center text-white backdrop-blur-sm">
+                      <p className="text-sm font-black text-emerald-300">KDA</p>
+                      <p className="text-[10px] text-slate-300">Analysis</p>
+                    </div>
+                  </div>
+
+                  <Link
+                    href="/ai-coach"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#FFE11D] px-6 py-3 text-xs font-extrabold text-[#111827] shadow-md transition hover:brightness-95"
+                  >
+                    Open AI Coach
+                    <ArrowRight size={14} />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* 4-CARD ENCYCLOPEDIA STRIP */}
+          <section className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+            {categories.map((category) => (
+              <Link
+                key={category.title}
+                href={category.href}
+                className="group flex items-center gap-3 rounded-2xl border border-[#E2E8F0] bg-white p-3.5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#3B7BFA]/50 hover:shadow-md dark:border-slate-800 dark:bg-[#131A2A]"
+              >
+                <div
+                  className="h-14 w-14 shrink-0 rounded-xl bg-cover bg-center"
+                  style={{ backgroundImage: `url('${category.image}')` }}
+                />
+
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-black text-[#0F172A] dark:text-white">
+                    {category.title}
+                  </p>
+                  <p className="truncate text-[11px] text-[#64748B] dark:text-slate-400">
+                    {category.subtitle}
+                  </p>
+                  <div className="mt-1 flex items-center gap-2 text-[11px] font-bold">
+                    <span className="text-[#2356D8] dark:text-[#60A5FA]">
+                      {category.stat}
+                    </span>
+                    <span className="text-[#94A3B8]">{category.label}</span>
                   </div>
                 </div>
               </Link>
-            );
-          })}
+            ))}
+          </section>
 
+          {/* BOTTOM PROMO BANNER */}
+          <section className="relative mt-auto overflow-hidden rounded-3xl border border-[#2B66F0]/30 bg-gradient-to-r from-[#2B66F0] to-[#1E40AF] p-7 text-white shadow-lg shadow-blue-500/20 dark:border-slate-800 dark:from-[#162038] dark:to-[#111726]">
+            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+              <div>
+                <h2 className="text-2xl font-black md:text-3xl">
+                  Get Custom Builds{" "}
+                  <span className="inline-block rounded-lg bg-[#FFE11D] px-2.5 py-0.5 text-[#111827]">
+                    In Real Time
+                  </span>
+                </h2>
+                <p className="mt-2 max-w-lg text-xs leading-6 text-blue-100 dark:text-slate-300 md:text-sm">
+                  Enter your hero and the 6 enemy heroes in your lobby for a
+                  4-phase counter build tailored to enemy threats.
+                </p>
+              </div>
+
+              <Link
+                href="/match-builder"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#FFE11D] px-6 py-3.5 text-xs font-extrabold text-[#111827] shadow-md transition hover:brightness-95"
+              >
+                Open Match Builder
+                <ArrowRight size={15} />
+              </Link>
+            </div>
+          </section>
         </div>
 
-        <Link
-          href="/news"
-          className="mt-6 flex items-center justify-center gap-2 rounded-lg border border-white/10 py-4 text-sm font-semibold text-gray-300 transition hover:border-purple-500/40 hover:text-white sm:hidden"
-        >
-          View all news
-          <ArrowRight size={16} />
-        </Link>
+        {/* RIGHT RAIL */}
+        <aside className="flex flex-col gap-5">
+          {/* MATCH BUILDER WIDGET */}
+          <div className="overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#131A2A]">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-base font-black text-[#0F172A] dark:text-white">
+                  Match Builder
+                </p>
+                <p className="mt-1 text-xs text-[#64748B] dark:text-slate-400">
+                  1 Your Hero vs 6 Enemies
+                </p>
+              </div>
+              <span className="rounded-full bg-[#EFF6FF] px-2.5 py-1 text-[10px] font-extrabold text-[#2356D8] dark:bg-blue-500/20 dark:text-[#60A5FA]">
+                LIVE
+              </span>
+            </div>
 
-      </section>
+            <div className="mt-4 flex items-center gap-1.5">
+              <div className="flex h-9 w-11 items-center justify-center rounded-xl bg-[#2B66F0] text-[10px] font-black text-white">
+                YOU
+              </div>
+              <span className="text-[10px] font-bold text-[#94A3B8]">vs</span>
+              <div className="grid flex-1 grid-cols-6 gap-1">
+                {[1, 2, 3, 4, 5, 6].map((n) => (
+                  <div
+                    key={n}
+                    className="flex h-9 items-center justify-center rounded-lg bg-[#FEF2F2] text-[10px] font-bold text-[#E11D48] dark:bg-rose-500/20 dark:text-rose-300"
+                  >
+                    E{n}
+                  </div>
+                ))}
+              </div>
+            </div>
 
-      {/* FOOTER */}
-      <footer className="border-t border-white/10 px-6 py-9 md:px-16">
-
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
-
-          <div>
-            <Link href="/" className="text-xl font-black tracking-wider">
-              DEADLOCK <span className="text-purple-400">CODEX</span>
+            <Link
+              href="/match-builder"
+              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FFE11D] py-2.5 text-xs font-extrabold text-[#111827] transition hover:brightness-95"
+            >
+              Go Builder
+              <ArrowRight size={14} />
             </Link>
+          </div>
 
-            <p className="mt-2 text-xs text-gray-600">
-              Your encyclopedia for everything Deadlock.
+          {/* PLAYER TRACKER WIDGET */}
+          <div className="rounded-3xl border border-[#E2E8F0] bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#131A2A]">
+            <p className="text-base font-black text-[#0F172A] dark:text-white">
+              Player Tracker
             </p>
+            <p className="mt-1 text-xs text-[#64748B] dark:text-slate-400">
+              Enter Deadlock ID or Steam username
+            </p>
+
+            <form action="/players" method="GET" className="mt-4 space-y-3">
+              <div className="relative">
+                <Search
+                  size={15}
+                  className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#94A3B8]"
+                />
+                <input
+                  type="text"
+                  name="q"
+                  required
+                  placeholder="ID, username, or Steam URL..."
+                  className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 pl-9 pr-3 text-xs text-[#0F172A] outline-none placeholder:text-[#94A3B8] focus:border-[#3B7BFA] focus:bg-white dark:border-slate-700 dark:bg-[#0B0F19] dark:text-slate-100 dark:focus:border-[#3B7BFA]"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FFE11D] py-2.5 text-xs font-extrabold text-[#111827] transition hover:brightness-95"
+              >
+                Search Player
+                <ArrowRight size={14} />
+              </button>
+            </form>
           </div>
 
-          <div className="flex flex-wrap gap-6 text-sm text-gray-500">
-            <Link href="/heroes" className="hover:text-white">Heroes</Link>
-            <Link href="/builds" className="hover:text-white">Builds</Link>
-            <Link href="/items" className="hover:text-white">Items</Link>
-            <Link href="/guides" className="hover:text-white">Guides</Link>
-            <Link href="/news" className="hover:text-white">News</Link>
+          {/* GAME LORE MINI CARD */}
+          <Link
+            href="/lore"
+            className="group flex items-center justify-between gap-3 overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white p-5 shadow-sm transition hover:border-[#3B7BFA]/50 dark:border-slate-800 dark:bg-[#131A2A]"
+          >
+            <div>
+              <p className="text-base font-black text-[#0F172A] dark:text-white">
+                Game Lore
+              </p>
+              <p className="mt-1 text-xs text-[#64748B] dark:text-slate-400">
+                Every hero has a secret
+              </p>
+              <span className="mt-3 inline-flex rounded-full bg-[#FFE11D] px-4 py-1.5 text-[11px] font-extrabold text-[#111827]">
+                Explore Lore
+              </span>
+            </div>
+
+            <div
+              className="h-20 w-24 shrink-0 rounded-2xl bg-cover bg-center transition duration-300 group-hover:scale-105"
+              style={{ backgroundImage: "url('/images/lore.jpg')" }}
+            />
+          </Link>
+
+          {/* TACTICAL LAB & META TOOLS */}
+          <div className="rounded-3xl border border-[#E2E8F0] bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#131A2A]">
+            <div className="mb-3 flex items-center justify-between">
+              <div>
+                <p className="text-base font-black text-[#0F172A] dark:text-white">
+                  Meta, Map &amp; Lab
+                </p>
+                <p className="text-[11px] text-[#64748B] dark:text-slate-400">
+                  Live win rates, DPS &amp; jungle routes
+                </p>
+              </div>
+              <span className="rounded-full bg-[#FFE11D] px-2.5 py-0.5 text-[10px] font-extrabold text-[#111827]">
+                NEW
+              </span>
+            </div>
+
+            <div className="space-y-2">
+              <Link
+                href="/meta"
+                className="flex items-center justify-between gap-3 rounded-2xl bg-[#F8FAFC] p-3 text-[#0F172A] transition hover:bg-[#EFF6FF] dark:bg-[#0B0F19] dark:text-slate-100 dark:hover:bg-slate-800/80"
+              >
+                <div className="flex min-w-0 items-center gap-3">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white text-[#2356D8] shadow-xs dark:bg-[#131A2A] dark:text-[#60A5FA]">
+                    <BarChart3 size={15} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="truncate text-xs font-bold">Meta Tier List</p>
+                    <p className="truncate text-[10px] text-[#64748B] dark:text-slate-400">
+                      Win rates &amp; rank matchups
+                    </p>
+                  </div>
+                </div>
+                <ChevronRight size={14} className="shrink-0 text-[#94A3B8]" />
+              </Link>
+
+              <Link
+                href="/simulator"
+                className="flex items-center justify-between gap-3 rounded-2xl bg-[#F8FAFC] p-3 text-[#0F172A] transition hover:bg-[#EFF6FF] dark:bg-[#0B0F19] dark:text-slate-100 dark:hover:bg-slate-800/80"
+              >
+                <div className="flex min-w-0 items-center gap-3">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white text-[#2356D8] shadow-xs dark:bg-[#131A2A] dark:text-[#60A5FA]">
+                    <Calculator size={15} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="truncate text-xs font-bold">DPS Simulator</p>
+                    <p className="truncate text-[10px] text-[#64748B] dark:text-slate-400">
+                      Compare weapon DPS &amp; EHP
+                    </p>
+                  </div>
+                </div>
+                <ChevronRight size={14} className="shrink-0 text-[#94A3B8]" />
+              </Link>
+
+              <Link
+                href="/map"
+                className="flex items-center justify-between gap-3 rounded-2xl bg-[#F8FAFC] p-3 text-[#0F172A] transition hover:bg-[#EFF6FF] dark:bg-[#0B0F19] dark:text-slate-100 dark:hover:bg-slate-800/80"
+              >
+                <div className="flex min-w-0 items-center gap-3">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white text-[#2356D8] shadow-xs dark:bg-[#131A2A] dark:text-[#60A5FA]">
+                    <MapIcon size={15} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="truncate text-xs font-bold">
+                      Cursed Apple Map
+                    </p>
+                    <p className="truncate text-[10px] text-[#64748B] dark:text-slate-400">
+                      Urn, Sinners, teleporters &amp; timers
+                    </p>
+                  </div>
+                </div>
+                <ChevronRight size={14} className="shrink-0 text-[#94A3B8]" />
+              </Link>
+            </div>
           </div>
 
-        </div>
+          {/* NEWS & UPDATES LIST CARD */}
+          <div className="rounded-3xl border border-[#E2E8F0] bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#131A2A]">
+            <div className="mb-3 flex items-center justify-between">
+              <div>
+                <p className="text-base font-black text-[#0F172A] dark:text-white">
+                  News &amp; Updates
+                </p>
+                <p className="text-[11px] text-[#64748B] dark:text-slate-400">
+                  Latest Deadlock feeds
+                </p>
+              </div>
+              <Link
+                href="/news"
+                className="text-xs font-bold text-[#2356D8] hover:underline dark:text-[#60A5FA]"
+              >
+                All News
+              </Link>
+            </div>
 
-        <div className="mt-8 border-t border-white/5 pt-6 text-xs text-gray-700">
-          DEADLOCK CODEX · COMMUNITY GAME ENCYCLOPEDIA
-        </div>
+            <div className="space-y-2">
+              {newsCategories.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.title}
+                    href={item.href}
+                    className={`flex items-center justify-between gap-3 rounded-2xl p-3 transition ${
+                      item.active
+                        ? "bg-gradient-to-r from-[#3B7BFA] to-[#2356D8] text-white shadow-md shadow-blue-500/20"
+                        : "bg-[#F8FAFC] text-[#0F172A] hover:bg-[#EFF6FF] dark:bg-[#0B0F19] dark:text-slate-100 dark:hover:bg-slate-800/80"
+                    }`}
+                  >
+                    <div className="flex min-w-0 items-center gap-3">
+                      <div
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
+                          item.active
+                            ? "bg-white/20 text-white"
+                            : "bg-white text-[#2356D8] shadow-xs dark:bg-[#131A2A] dark:text-[#60A5FA]"
+                        }`}
+                      >
+                        <Icon size={16} />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="truncate text-xs font-bold">
+                          {item.title}
+                        </p>
+                        <p
+                          className={`truncate text-[10px] ${
+                            item.active
+                              ? "text-blue-100"
+                              : "text-[#64748B] dark:text-slate-400"
+                          }`}
+                        >
+                          {item.subtitle}
+                        </p>
+                      </div>
+                    </div>
 
-      </footer>
-
-    </main>
+                    <ChevronRight
+                      size={14}
+                      className={
+                        item.active ? "text-white" : "text-[#94A3B8]"
+                      }
+                    />
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </aside>
+      </div>
+    </CodexShell>
   );
 }

@@ -1,4 +1,3 @@
-
 import { NextRequest, NextResponse } from "next/server";
 import { RelyingParty } from "openid";
 import { prisma } from "@/lib/prisma";
@@ -8,12 +7,91 @@ import {
   SESSION_COOKIE_NAME,
 } from "@/lib/auth";
 
+const STEAM_ID64_BASE = BigInt("76561197960265728");
+
+interface SteamProfileData {
+  personaName: string;
+  avatarUrl: string | null;
+  profileUrl: string;
+}
+
+async function fetchSteamProfile(steamId64: string): Promise<SteamProfileData> {
+  const defaultProfile: SteamProfileData = {
+    personaName: `Player_${steamId64.slice(-6)}`,
+    avatarUrl: null,
+    profileUrl: `https://steamcommunity.com/profiles/${steamId64}`,
+  };
+
+  const steamApiKey = process.env.STEAM_API_KEY;
+  if (steamApiKey) {
+    try {
+      const res = await fetch(
+        `https://api.steampowered.com/ISteamUser/GetPlayerSummaries/v2/?key=${encodeURIComponent(
+          steamApiKey
+        )}&steamids=${steamId64}`,
+        { signal: AbortSignal.timeout(5000), cache: "no-store" }
+      );
+      if (res.ok) {
+        const data = (await res.json()) as {
+          response?: {
+            players?: {
+              personaname?: string;
+              avatarfull?: string;
+              avatarmedium?: string;
+              avatar?: string;
+              profileurl?: string;
+            }[];
+          };
+        };
+        const player = data.response?.players?.[0];
+        if (player) {
+          return {
+            personaName: player.personaname || defaultProfile.personaName,
+            avatarUrl:
+              player.avatarfull || player.avatarmedium || player.avatar || null,
+            profileUrl: player.profileurl || defaultProfile.profileUrl,
+          };
+        }
+      }
+    } catch {
+      // Fall back to Deadlock API / default profile below.
+    }
+  }
+
+  try {
+    const accountId = (BigInt(steamId64) - STEAM_ID64_BASE).toString();
+    const res = await fetch(
+      `https://api.deadlock-api.com/v1/players/steam?account_ids=${accountId}`,
+      { signal: AbortSignal.timeout(5000), cache: "no-store" }
+    );
+    if (res.ok) {
+      const profiles = (await res.json()) as {
+        personaname?: string;
+        avatarfull?: string;
+        avatarmedium?: string;
+        profileurl?: string;
+      }[];
+      const player = profiles[0];
+      if (player) {
+        return {
+          personaName: player.personaname || defaultProfile.personaName,
+          avatarUrl: player.avatarfull || player.avatarmedium || null,
+          profileUrl: player.profileurl || defaultProfile.profileUrl,
+        };
+      }
+    }
+  } catch {
+    // Ignore fallback errors.
+  }
+
+  return defaultProfile;
+}
+
 export async function GET(request: NextRequest) {
   try {
     const baseUrl = resolveAuthBaseUrl(request);
 
-    const stateFromUrl =
-      request.nextUrl.searchParams.get("state");
+    const stateFromUrl = request.nextUrl.searchParams.get("state");
 
     const stateFromCookie =
       request.cookies.get("steam_login_state")?.value;
@@ -30,18 +108,11 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    const expectedReturnUrl = new URL(
-      "/api/auth/steam/callback",
-      baseUrl
-    );
+    const expectedReturnUrl = new URL("/api/auth/steam/callback", baseUrl);
 
-    expectedReturnUrl.searchParams.set(
-      "state",
-      stateFromCookie
-    );
+    expectedReturnUrl.searchParams.set("state", stateFromCookie);
 
-    const returnedUrl =
-      request.nextUrl.searchParams.get("openid.return_to");
+    const returnedUrl = request.nextUrl.searchParams.get("openid.return_to");
 
     if (!returnedUrl) {
       return NextResponse.json(
@@ -80,17 +151,14 @@ export async function GET(request: NextRequest) {
       authenticated: boolean;
       claimedIdentifier?: string;
     }>((resolve, reject) => {
-      relyingParty.verifyAssertion(
-        verificationUrl,
-        (error, response) => {
-          if (error || !response) {
-            reject(error ?? new Error("Missing OpenID response"));
-            return;
-          }
-
-          resolve(response);
+      relyingParty.verifyAssertion(verificationUrl, (error, response) => {
+        if (error || !response) {
+          reject(error ?? new Error("Missing OpenID response"));
+          return;
         }
-      );
+
+        resolve(response);
+      });
     });
 
     if (!result.authenticated || !result.claimedIdentifier) {
@@ -122,21 +190,26 @@ export async function GET(request: NextRequest) {
       );
     }
 
+    const steamProfile = await fetchSteamProfile(steamId64);
+
     const user = await prisma.user.upsert({
       where: { steamId64 },
-      update: {},
+      update: {
+        personaName: steamProfile.personaName,
+        ...(steamProfile.avatarUrl ? { avatarUrl: steamProfile.avatarUrl } : {}),
+        profileUrl: steamProfile.profileUrl,
+      },
       create: {
         steamId64,
-        personaName: `Player_${steamId64.slice(-6)}`,
-        profileUrl: `https://steamcommunity.com/profiles/${steamId64}`,
+        personaName: steamProfile.personaName,
+        avatarUrl: steamProfile.avatarUrl,
+        profileUrl: steamProfile.profileUrl,
       },
     });
 
     const { token, expiresAt } = await createSessionRecord(user.id);
 
-    const response = NextResponse.redirect(
-      new URL("/dashboard", baseUrl)
-    );
+    const response = NextResponse.redirect(new URL("/dashboard", baseUrl));
 
     response.cookies.set(SESSION_COOKIE_NAME, token, {
       httpOnly: true,
@@ -149,7 +222,6 @@ export async function GET(request: NextRequest) {
     response.cookies.delete("steam_login_state");
 
     return response;
-
   } catch (error) {
     console.error("Steam callback error:");
     console.dir(error, { depth: 10 });

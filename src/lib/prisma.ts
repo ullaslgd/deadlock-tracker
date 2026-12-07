@@ -1,9 +1,13 @@
 import { PrismaClient } from "@/generated/prisma/client";
 import { PrismaNeon } from "@prisma/adapter-neon";
+import { PrismaPg } from "@prisma/adapter-pg";
+import { Pool } from "pg";
 
-const adapter = new PrismaNeon({
-  connectionString: process.env.DATABASE_URL!,
-});
+const connectionString = process.env.DATABASE_URL!;
+
+const adapter = connectionString.includes("neon.tech")
+  ? new PrismaNeon({ connectionString })
+  : new PrismaPg(new Pool({ connectionString }));
 
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;

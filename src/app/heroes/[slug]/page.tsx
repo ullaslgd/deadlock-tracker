@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import CodexShell from "@/app/components/CodexShell";
+import HeroMatchupsSection from "@/app/components/HeroMatchupsSection";
 import {
   ArrowLeft,
   ArrowRight,
@@ -382,15 +384,15 @@ function SectionHeading({
   subtitle?: string;
 }) {
   return (
-    <div className="mb-8">
-      <p className="text-xs font-bold uppercase tracking-[0.3em] text-purple-400">
+    <div className="mb-6">
+      <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-[#2B66F0] dark:text-[#60A5FA]">
         {eyebrow}
       </p>
-      <h2 className="mt-2 text-3xl font-black tracking-tight text-white md:text-4xl">
+      <h2 className="mt-1.5 text-2xl font-black tracking-tight text-[#0F172A] dark:text-white md:text-3xl">
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-3 max-w-2xl text-sm leading-7 text-gray-400">
+        <p className="mt-2 max-w-2xl text-xs leading-6 text-[#64748B] dark:text-slate-400 md:text-sm">
           {subtitle}
         </p>
       )}
@@ -410,20 +412,20 @@ function ItemGroup({
   itemsById: Map<number, GameItem>;
 }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#121218] p-5">
-      <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
-        <h3 className="text-sm font-bold uppercase tracking-wider text-white">
+    <div className="rounded-3xl border border-[#E2E8F0] bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#131A2A]">
+      <div className="mb-4 flex items-center justify-between border-b border-[#E2E8F0] pb-3 dark:border-slate-800">
+        <h3 className="text-sm font-black uppercase tracking-wider text-[#0F172A] dark:text-white">
           {title}
         </h3>
         <ChevronsUpDown
           size={15}
           aria-label="Scrollable item list"
-          className="text-purple-400"
+          className="text-[#2B66F0] dark:text-[#60A5FA]"
         />
       </div>
 
       {items.length === 0 ? (
-        <p className="py-8 text-center text-xs text-gray-500">
+        <p className="py-8 text-center text-xs text-[#64748B] dark:text-slate-400">
           No recorded picks yet.
         </p>
       ) : (
@@ -440,41 +442,43 @@ function ItemGroup({
             return (
               <div
                 key={item.item_id}
-                className="flex items-center gap-3 rounded-xl border border-white/[0.07] bg-[#181820] p-3 transition hover:border-purple-500/40"
+                className="flex items-center gap-3 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 transition hover:border-[#3B7BFA]/60 dark:border-slate-800 dark:bg-[#0B0F19]"
               >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-black">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#0F172A] dark:border-slate-700">
                   {image ? (
                     <img
                       src={image}
                       alt={gameItem?.name || item.class_name}
                       loading="lazy"
-                      className="h-full w-full object-contain"
+                      className="h-full w-full object-contain p-0.5"
                     />
                   ) : (
-                    <span className="text-xs text-gray-600">?</span>
+                    <span className="text-xs text-slate-400">?</span>
                   )}
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-semibold text-gray-100">
+                  <p className="truncate text-sm font-bold text-[#0F172A] dark:text-white">
                     {gameItem?.name || formatName(item.class_name)}
                   </p>
-                  <div className="mt-1 flex items-center gap-2 text-xs text-gray-400">
+                  <div className="mt-1 flex items-center gap-2 text-xs text-[#64748B] dark:text-slate-400">
                     <span>Pick {item.pick_pct.toFixed(1)}%</span>
                     {gameItem?.cost ? (
                       <>
-                        <span className="text-gray-600">·</span>
-                        <span>{gameItem.cost.toLocaleString("en-US")}</span>
+                        <span>·</span>
+                        <span className="font-semibold text-[#B45309] dark:text-[#FFE11D]">
+                          {gameItem.cost.toLocaleString("en-US")}
+                        </span>
                       </>
                     ) : null}
                   </div>
                 </div>
 
                 <div className="shrink-0 text-right">
-                  <p className="text-sm font-bold text-purple-300">
+                  <p className="text-sm font-black text-[#2356D8] dark:text-[#60A5FA]">
                     {item.winrate_pct.toFixed(1)}%
                   </p>
-                  <p className="text-[10px] uppercase tracking-wider text-gray-500">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-slate-400">
                     Win rate
                   </p>
                 </div>
@@ -639,194 +643,153 @@ export default async function HeroDetailsPage({
   const popularItems = hero.popular_items;
 
   return (
-    <main className="min-h-screen bg-[#08080b] text-white">
-      {/* STICKY CODEX NAVBAR */}
-      <header className="sticky top-0 z-40 flex h-20 items-center justify-between border-b border-white/10 bg-[#08080b]/90 px-6 backdrop-blur-xl md:px-16">
-        <Link href="/" className="text-lg font-black tracking-wider">
-          DEADLOCK <span className="text-purple-400">CODEX</span>
-        </Link>
+    <CodexShell activeNav="heroes">
+      <div className="space-y-8">
+        {/* HERO SHOWCASE BANNER — NATURAL ARTWORK */}
+        <section className="relative overflow-hidden rounded-3xl border border-slate-800 bg-[#0F131D] text-white shadow-xl">
+          {background && (
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-cover bg-center opacity-55"
+              style={{ backgroundImage: `url(${background})` }}
+            />
+          )}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0B0F19]/95 via-[#0B0F19]/80 to-[#0B0F19]/65" />
 
-        <nav
-          aria-label="Primary navigation"
-          className="hidden items-center gap-7 text-sm text-gray-400 md:flex"
-        >
-          <Link href="/heroes" className="font-semibold text-purple-300">
-            Heroes
-          </Link>
-          <Link href="/builds" className="transition hover:text-white">
-            Builds
-          </Link>
-          <Link href="/items" className="transition hover:text-white">
-            Items
-          </Link>
-          <Link href="/guides" className="transition hover:text-white">
-            Guides
-          </Link>
-          <Link href="/lore" className="transition hover:text-white">
-            Lore
-          </Link>
-          <Link href="/news" className="transition hover:text-white">
-            News
-          </Link>
-        </nav>
-
-        <Link
-          href="/heroes"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-300 transition hover:text-white"
-        >
-          <ArrowLeft size={15} />
-          Roster
-        </Link>
-      </header>
-
-      {/* HERO SHOWCASE BANNER */}
-      <section className="relative overflow-hidden border-b border-white/10">
-        {background && (
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-cover bg-center opacity-50"
-            style={{ backgroundImage: `url(${background})` }}
-          />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#08080b]/70 via-[#08080b]/85 to-[#08080b]/95" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#08080b] via-transparent to-[#08080b]/45" />
-
-        <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-6 py-12 md:grid-cols-[400px_1fr] md:py-16">
-          {/* PORTRAIT SHOWCASE */}
-          <div className="relative flex h-[400px] items-end justify-center overflow-hidden rounded-3xl border border-white/15 bg-[radial-gradient(circle_at_center,rgba(147,51,234,0.25),rgba(8,8,11,0.8)_72%)] px-6 pt-6 shadow-2xl shadow-black/70 md:h-[480px]">
-            {heroRender && (
-              <img
-                src={heroRender}
-                alt={hero.name}
-                className="relative z-10 h-full w-full object-contain object-bottom drop-shadow-[0_14px_40px_rgba(139,92,246,0.3)]"
-              />
-            )}
-          </div>
-
-          {/* HERO IDENTITY & SNAPSHOT */}
-          <div>
-            <div className="flex flex-wrap items-center gap-2.5 text-xs">
-              <span className="rounded-full border border-purple-400/35 bg-purple-500/15 px-3 py-1 font-bold uppercase tracking-[0.2em] text-purple-300">
-                {formatName(hero.hero_type || "Hero")}
-              </span>
-              {hero.gender && (
-                <span className="rounded-full border border-white/15 bg-black/50 px-3 py-1 font-medium text-gray-200">
-                  {formatName(hero.gender)}
-                </span>
-              )}
-              {hero.complexity != null && (
-                <span className="rounded-full border border-white/15 bg-black/50 px-3 py-1 font-semibold text-amber-300">
-                  Complexity {"★".repeat(Math.min(hero.complexity, 4))}
-                </span>
+          <div className="relative z-10 grid items-center gap-8 p-6 md:grid-cols-[340px_1fr] md:p-10">
+            {/* PORTRAIT SHOWCASE */}
+            <div className="relative flex h-[360px] items-end justify-center overflow-hidden rounded-3xl border border-white/15 bg-black/50 px-6 pt-6 shadow-2xl md:h-[420px]">
+              {heroRender && (
+                <img
+                  src={heroRender}
+                  alt={hero.name}
+                  className="relative z-10 h-full w-full object-contain object-bottom"
+                />
               )}
             </div>
 
-            <h1 className="mt-4 text-5xl font-black uppercase tracking-tight md:text-7xl">
-              {hero.name}
-            </h1>
-
-            {roleBlurbs.length > 0 && (
-              <p className="mt-4 max-w-xl text-base leading-7 text-gray-200">
-                {roleBlurbs[0]}
-              </p>
-            )}
-
-            {hero.tags && hero.tags.length > 0 && (
-              <div className="mt-5 flex flex-wrap gap-2">
-                {hero.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border border-white/10 bg-black/55 px-3 py-1 text-xs text-gray-300 backdrop-blur-sm"
-                  >
-                    {tag}
+            {/* HERO IDENTITY & SNAPSHOT */}
+            <div>
+              <div className="flex flex-wrap items-center gap-2.5 text-xs">
+                <span className="rounded-full bg-[#2B66F0] px-3 py-1 font-extrabold uppercase tracking-wider text-white">
+                  {formatName(hero.hero_type || "Hero")}
+                </span>
+                {hero.gender && (
+                  <span className="rounded-full border border-white/15 bg-black/50 px-3 py-1 font-semibold text-slate-200">
+                    {formatName(hero.gender)}
                   </span>
-                ))}
+                )}
+                {hero.complexity != null && (
+                  <span className="rounded-full bg-[#FFE11D] px-3 py-1 font-extrabold text-[#111827]">
+                    Complexity {"★".repeat(Math.min(hero.complexity, 4))}
+                  </span>
+                )}
               </div>
-            )}
 
-            {/* QUICK COMBAT STATS */}
-            <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="rounded-2xl border border-white/10 bg-black/55 p-4 backdrop-blur-sm">
-                <p className="flex items-center gap-1.5 text-xs text-gray-400">
-                  <Heart size={13} className="text-rose-400" />
-                  Health
-                </p>
-                <p className="mt-1.5 text-2xl font-black text-white">
-                  {hero.starting_stats?.max_health?.value ?? "—"}
-                </p>
-              </div>
-              <div className="rounded-2xl border border-white/10 bg-black/55 p-4 backdrop-blur-sm">
-                <p className="flex items-center gap-1.5 text-xs text-gray-400">
-                  <Footprints size={13} className="text-purple-400" />
-                  Move Speed
-                </p>
-                <p className="mt-1.5 text-2xl font-black text-white">
-                  {hero.starting_stats?.max_move_speed?.value ?? "—"}
-                </p>
-              </div>
-              <div className="rounded-2xl border border-white/10 bg-black/55 p-4 backdrop-blur-sm">
-                <p className="flex items-center gap-1.5 text-xs text-gray-400">
-                  <Zap size={13} className="text-amber-300" />
-                  Stamina
-                </p>
-                <p className="mt-1.5 text-2xl font-black text-white">
-                  {hero.starting_stats?.stamina?.value ?? "—"}
-                </p>
-              </div>
-              <div className="rounded-2xl border border-white/10 bg-black/55 p-4 backdrop-blur-sm">
-                <p className="flex items-center gap-1.5 text-xs text-gray-400">
-                  <Crosshair size={13} className="text-sky-300" />
-                  Weapon DPS
-                </p>
-                <p className="mt-1.5 text-2xl font-black text-white">
-                  {weaponInfo?.damage_per_second != null
-                    ? Math.round(weaponInfo.damage_per_second)
-                    : hero.starting_stats?.heavy_melee_damage?.value ?? "—"}
-                </p>
-              </div>
-            </div>
+              <h1 className="mt-4 text-4xl font-black uppercase tracking-tight md:text-6xl">
+                {hero.name}
+              </h1>
 
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link
-                href={`/builds?hero=${hero.id}`}
-                className="inline-flex items-center gap-2 rounded-xl bg-purple-600 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-purple-500"
-              >
-                <Swords size={16} />
-                Top 6 {hero.name} Builds
-                <ArrowRight size={15} />
-              </Link>
-              <Link
-                href="/heroes"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-black/40 px-5 py-3.5 text-sm font-semibold text-gray-200 transition hover:bg-white/10"
-              >
-                <ArrowLeft size={15} />
-                All Heroes
-              </Link>
+              {roleBlurbs.length > 0 && (
+                <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-200 md:text-base">
+                  {roleBlurbs[0]}
+                </p>
+              )}
+
+              {hero.tags && hero.tags.length > 0 && (
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {hero.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-white/15 bg-black/50 px-3 py-1 text-xs text-slate-200"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {/* QUICK COMBAT STATS */}
+              <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <div className="rounded-2xl border border-white/15 bg-black/50 p-3.5 backdrop-blur-sm">
+                  <p className="flex items-center gap-1.5 text-xs text-slate-300">
+                    <Heart size={13} className="text-rose-400" />
+                    Health
+                  </p>
+                  <p className="mt-1 text-xl font-black text-white">
+                    {hero.starting_stats?.max_health?.value ?? "—"}
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-white/15 bg-black/50 p-3.5 backdrop-blur-sm">
+                  <p className="flex items-center gap-1.5 text-xs text-slate-300">
+                    <Footprints size={13} className="text-[#60A5FA]" />
+                    Move Speed
+                  </p>
+                  <p className="mt-1 text-xl font-black text-white">
+                    {hero.starting_stats?.max_move_speed?.value ?? "—"}
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-white/15 bg-black/50 p-3.5 backdrop-blur-sm">
+                  <p className="flex items-center gap-1.5 text-xs text-slate-300">
+                    <Zap size={13} className="text-[#FFE11D]" />
+                    Stamina
+                  </p>
+                  <p className="mt-1 text-xl font-black text-white">
+                    {hero.starting_stats?.stamina?.value ?? "—"}
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-white/15 bg-black/50 p-3.5 backdrop-blur-sm">
+                  <p className="flex items-center gap-1.5 text-xs text-slate-300">
+                    <Crosshair size={13} className="text-emerald-400" />
+                    Weapon DPS
+                  </p>
+                  <p className="mt-1 text-xl font-black text-white">
+                    {weaponInfo?.damage_per_second != null
+                      ? Math.round(weaponInfo.damage_per_second)
+                      : hero.starting_stats?.heavy_melee_damage?.value ?? "—"}
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link
+                  href={`/builds?hero=${hero.id}`}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#FFE11D] px-6 py-3 text-xs font-extrabold text-[#111827] shadow-md transition hover:brightness-95"
+                >
+                  <Swords size={15} />
+                  {hero.name} Community Builds
+                  <ArrowRight size={14} />
+                </Link>
+                <Link
+                  href="/heroes"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/45 px-5 py-3 text-xs font-bold text-white transition hover:bg-white/15"
+                >
+                  <ArrowLeft size={14} />
+                  All Heroes
+                </Link>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* SECTION JUMP PILLS */}
-        <div className="relative z-10 border-t border-white/10 bg-black/40 px-6 py-4 backdrop-blur-md">
-          <nav
-            aria-label="Hero dossier sections"
-            className="mx-auto flex max-w-6xl flex-wrap gap-2"
-          >
-            {sectionNav.map((nav) => (
-              <a
-                key={nav.href}
-                href={nav.href}
-                className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-xs font-semibold text-gray-300 transition hover:border-purple-400/50 hover:text-white"
-              >
-                {nav.label}
-              </a>
-            ))}
-          </nav>
-        </div>
-      </section>
+          {/* SECTION JUMP PILLS */}
+          <div className="relative z-10 border-t border-white/10 bg-black/50 px-6 py-3.5 backdrop-blur-md">
+            <nav
+              aria-label="Hero dossier sections"
+              className="flex flex-wrap gap-2"
+            >
+              {sectionNav.map((nav) => (
+                <a
+                  key={nav.href}
+                  href={nav.href}
+                  className="rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-bold text-slate-200 transition hover:bg-[#2B66F0] hover:text-white"
+                >
+                  {nav.label}
+                </a>
+              ))}
+            </nav>
+          </div>
+        </section>
 
-      {/* MAIN CONTENT */}
-      <div className="mx-auto max-w-6xl space-y-20 px-6 py-14 md:py-16">
         {/* ABILITIES & WEAPON */}
         <section id="abilities" className="scroll-mt-24">
           <SectionHeading
@@ -837,10 +800,10 @@ export default async function HeroDetailsPage({
 
           {/* PRIMARY WEAPON */}
           {primaryWeapon && (
-            <div className="mb-6 rounded-2xl border border-amber-500/25 bg-[#121218] p-6">
+            <div className="mb-6 rounded-3xl border border-[#E2E8F0] bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#131A2A]">
               <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
                 <div className="flex items-center gap-4">
-                  <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-amber-500/30 bg-amber-500/10 p-2">
+                  <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-amber-200 bg-amber-50 p-2 dark:border-amber-500/30 dark:bg-amber-500/10">
                     {primaryWeapon.image_webp || primaryWeapon.image ? (
                       <img
                         src={primaryWeapon.image_webp || primaryWeapon.image}
@@ -848,14 +811,14 @@ export default async function HeroDetailsPage({
                         className="h-full w-full object-contain"
                       />
                     ) : (
-                      <Crosshair size={26} className="text-amber-300" />
+                      <Crosshair size={26} className="text-amber-500" />
                     )}
                   </div>
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.25em] text-amber-300">
+                    <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#B45309] dark:text-[#FFE11D]">
                       Primary Weapon
                     </p>
-                    <h3 className="mt-1 text-2xl font-black text-white">
+                    <h3 className="mt-1 text-2xl font-black text-[#0F172A] dark:text-white">
                       {primaryWeapon.name}
                     </h3>
                   </div>
@@ -863,39 +826,49 @@ export default async function HeroDetailsPage({
 
                 {weaponInfo && (
                   <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-                    <div className="rounded-xl border border-white/10 bg-black/40 px-4 py-2.5">
-                      <p className="text-[11px] text-gray-400">Bullet Dmg</p>
-                      <p className="mt-0.5 text-sm font-bold text-white">
+                    <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 dark:border-slate-800 dark:bg-[#0B0F19]">
+                      <p className="text-[11px] text-[#64748B] dark:text-slate-400">
+                        Bullet Dmg
+                      </p>
+                      <p className="mt-0.5 text-sm font-extrabold text-[#0F172A] dark:text-white">
                         {weaponInfo.bullet_damage != null
                           ? formatValue(weaponInfo.bullet_damage)
                           : "—"}
                       </p>
                     </div>
-                    <div className="rounded-xl border border-white/10 bg-black/40 px-4 py-2.5">
-                      <p className="text-[11px] text-gray-400">Fire Rate</p>
-                      <p className="mt-0.5 text-sm font-bold text-white">
+                    <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 dark:border-slate-800 dark:bg-[#0B0F19]">
+                      <p className="text-[11px] text-[#64748B] dark:text-slate-400">
+                        Fire Rate
+                      </p>
+                      <p className="mt-0.5 text-sm font-extrabold text-[#0F172A] dark:text-white">
                         {weaponInfo.shots_per_second != null
                           ? `${weaponInfo.shots_per_second.toFixed(1)}/s`
                           : "—"}
                       </p>
                     </div>
-                    <div className="rounded-xl border border-white/10 bg-black/40 px-4 py-2.5">
-                      <p className="text-[11px] text-gray-400">Ammo</p>
-                      <p className="mt-0.5 text-sm font-bold text-white">
+                    <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 dark:border-slate-800 dark:bg-[#0B0F19]">
+                      <p className="text-[11px] text-[#64748B] dark:text-slate-400">
+                        Ammo
+                      </p>
+                      <p className="mt-0.5 text-sm font-extrabold text-[#0F172A] dark:text-white">
                         {weaponInfo.clip_size ?? "—"}
                       </p>
                     </div>
-                    <div className="rounded-xl border border-white/10 bg-black/40 px-4 py-2.5">
-                      <p className="text-[11px] text-gray-400">Reload</p>
-                      <p className="mt-0.5 text-sm font-bold text-white">
+                    <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 dark:border-slate-800 dark:bg-[#0B0F19]">
+                      <p className="text-[11px] text-[#64748B] dark:text-slate-400">
+                        Reload
+                      </p>
+                      <p className="mt-0.5 text-sm font-extrabold text-[#0F172A] dark:text-white">
                         {weaponInfo.reload_duration != null
                           ? `${formatValue(weaponInfo.reload_duration)}s`
                           : "—"}
                       </p>
                     </div>
-                    <div className="rounded-xl border border-white/10 bg-black/40 px-4 py-2.5">
-                      <p className="text-[11px] text-gray-400">Base DPS</p>
-                      <p className="mt-0.5 text-sm font-bold text-amber-300">
+                    <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2.5 dark:border-slate-800 dark:bg-[#0B0F19]">
+                      <p className="text-[11px] text-[#64748B] dark:text-slate-400">
+                        Base DPS
+                      </p>
+                      <p className="mt-0.5 text-sm font-extrabold text-[#B45309] dark:text-[#FFE11D]">
                         {weaponInfo.damage_per_second != null
                           ? formatValue(Math.round(weaponInfo.damage_per_second))
                           : "—"}
@@ -909,100 +882,107 @@ export default async function HeroDetailsPage({
 
           {/* ABILITY CARDS */}
           <div className="grid gap-5 md:grid-cols-2">
-            {signatureAbilities.map(({ key, label, isUltimate, item, className }) => {
-              const icon = item?.image_webp || item?.image;
-              const descLines = sanitizeRichText(item?.description?.desc);
-              const cooldown = formatPropValue(item?.properties?.AbilityCooldown);
-              const range = formatPropValue(item?.properties?.AbilityCastRange);
-              const duration = formatPropValue(item?.properties?.AbilityDuration);
-              const charges = formatPropValue(item?.properties?.AbilityCharges);
+            {signatureAbilities.map(
+              ({ key, label, isUltimate, item, className }) => {
+                const icon = item?.image_webp || item?.image;
+                const descLines = sanitizeRichText(item?.description?.desc);
+                const cooldown = formatPropValue(
+                  item?.properties?.AbilityCooldown
+                );
+                const range = formatPropValue(
+                  item?.properties?.AbilityCastRange
+                );
+                const duration = formatPropValue(
+                  item?.properties?.AbilityDuration
+                );
+                const charges = formatPropValue(
+                  item?.properties?.AbilityCharges
+                );
 
-              return (
-                <article
-                  key={key}
-                  className={`flex flex-col justify-between rounded-2xl border p-6 transition ${
-                    isUltimate
-                      ? "border-purple-500/35 bg-gradient-to-br from-[#171222] to-[#121218]"
-                      : "border-white/10 bg-[#121218] hover:border-purple-500/40"
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-start gap-4">
-                      <div
-                        className={`flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border p-2 ${
-                          isUltimate
-                            ? "border-purple-400/40 bg-purple-500/15"
-                            : "border-white/10 bg-black/60"
-                        }`}
-                      >
-                        {icon ? (
-                          <img
-                            src={icon}
-                            alt={item?.name || label}
-                            loading="lazy"
-                            className="h-full w-full object-contain"
-                          />
+                return (
+                  <article
+                    key={key}
+                    className={`flex flex-col justify-between rounded-3xl border p-6 shadow-sm transition ${
+                      isUltimate
+                        ? "border-[#3B7BFA]/50 bg-[#EFF6FF]/60 dark:border-blue-500/40 dark:bg-[#162038]"
+                        : "border-[#E2E8F0] bg-white hover:border-[#3B7BFA] dark:border-slate-800 dark:bg-[#131A2A]"
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-start gap-4">
+                        <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#0F172A] p-2 dark:border-slate-700">
+                          {icon ? (
+                            <img
+                              src={icon}
+                              alt={item?.name || label}
+                              loading="lazy"
+                              className="h-full w-full object-contain"
+                            />
+                          ) : (
+                            <Sparkles size={22} className="text-[#60A5FA]" />
+                          )}
+                        </div>
+
+                        <div className="min-w-0 flex-1">
+                          <span
+                            className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider ${
+                              isUltimate
+                                ? "bg-[#FFE11D] text-[#111827]"
+                                : "bg-[#EFF6FF] text-[#2356D8] dark:bg-blue-500/20 dark:text-[#60A5FA]"
+                            }`}
+                          >
+                            {label}
+                          </span>
+                          <h3 className="mt-2 text-xl font-black text-[#0F172A] dark:text-white">
+                            {item?.name || formatName(className || label)}
+                          </h3>
+                        </div>
+                      </div>
+
+                      <div className="mt-4 space-y-2 border-t border-[#E2E8F0] pt-4 text-sm leading-7 text-[#334155] dark:border-slate-800 dark:text-slate-300">
+                        {descLines.length > 0 ? (
+                          descLines.map((line, i) => <p key={i}>{line}</p>)
                         ) : (
-                          <Sparkles size={22} className="text-purple-400" />
+                          <p className="italic text-[#64748B] dark:text-slate-500">
+                            Ability description unavailable in catalog.
+                          </p>
                         )}
                       </div>
+                    </div>
 
-                      <div className="min-w-0 flex-1">
-                        <span
-                          className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider ${
-                            isUltimate
-                              ? "border-purple-400/40 bg-purple-500/20 text-purple-200"
-                              : "border-white/15 bg-white/5 text-gray-300"
-                          }`}
-                        >
-                          {label}
-                        </span>
-                        <h3 className="mt-2 text-xl font-black text-white">
-                          {item?.name || formatName(className || label)}
-                        </h3>
+                    {(cooldown || range || duration || charges) && (
+                      <div className="mt-5 flex flex-wrap gap-2 border-t border-[#E2E8F0] pt-4 text-xs dark:border-slate-800">
+                        {cooldown && (
+                          <span className="inline-flex items-center gap-1 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1 font-semibold text-[#0F172A] dark:border-slate-700 dark:bg-[#0B0F19] dark:text-slate-200">
+                            <Clock
+                              size={12}
+                              className="text-[#2B66F0] dark:text-[#60A5FA]"
+                            />
+                            {cooldown.endsWith("s") ? cooldown : `${cooldown}s`} CD
+                          </span>
+                        )}
+                        {range && (
+                          <span className="rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1 text-[#475569] dark:border-slate-700 dark:bg-[#0B0F19] dark:text-slate-300">
+                            Range {range}
+                          </span>
+                        )}
+                        {duration && (
+                          <span className="rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1 text-[#475569] dark:border-slate-700 dark:bg-[#0B0F19] dark:text-slate-300">
+                            Duration{" "}
+                            {duration.endsWith("s") ? duration : `${duration}s`}
+                          </span>
+                        )}
+                        {charges && Number(charges) > 1 && (
+                          <span className="rounded-full bg-[#2B66F0] px-3 py-1 font-bold text-white">
+                            {charges} Charges
+                          </span>
+                        )}
                       </div>
-                    </div>
-
-                    <div className="mt-4 space-y-2 border-t border-white/10 pt-4 text-sm leading-7 text-gray-300">
-                      {descLines.length > 0 ? (
-                        descLines.map((line, i) => <p key={i}>{line}</p>)
-                      ) : (
-                        <p className="italic text-gray-500">
-                          Ability description unavailable in catalog.
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  {(cooldown || range || duration || charges) && (
-                    <div className="mt-5 flex flex-wrap gap-2 border-t border-white/5 pt-4 text-xs">
-                      {cooldown && (
-                        <span className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-black/40 px-2.5 py-1 text-gray-200">
-                          <Clock size={12} className="text-purple-400" />
-                          {cooldown.endsWith("s") ? cooldown : `${cooldown}s`} CD
-                        </span>
-                      )}
-                      {range && (
-                        <span className="rounded-lg border border-white/10 bg-black/40 px-2.5 py-1 text-gray-300">
-                          Range {range}
-                        </span>
-                      )}
-                      {duration && (
-                        <span className="rounded-lg border border-white/10 bg-black/40 px-2.5 py-1 text-gray-300">
-                          Duration{" "}
-                          {duration.endsWith("s") ? duration : `${duration}s`}
-                        </span>
-                      )}
-                      {charges && Number(charges) > 1 && (
-                        <span className="rounded-lg border border-purple-500/25 bg-purple-500/10 px-2.5 py-1 text-purple-200">
-                          {charges} Charges
-                        </span>
-                      )}
-                    </div>
-                  )}
-                </article>
-              );
-            })}
+                    )}
+                  </article>
+                );
+              }
+            )}
           </div>
         </section>
 
@@ -1010,20 +990,20 @@ export default async function HeroDetailsPage({
         <section id="lore" className="scroll-mt-24">
           <SectionHeading eyebrow="Background" title="Hero Lore" />
 
-          <div className="rounded-2xl border border-white/10 bg-[#121218] p-7 md:p-9">
-            <div className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-purple-400">
+          <div className="rounded-3xl border border-[#E2E8F0] bg-white p-7 shadow-sm dark:border-slate-800 dark:bg-[#131A2A] md:p-9">
+            <div className="mb-4 flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.2em] text-[#2B66F0] dark:text-[#60A5FA]">
               <ScrollText size={15} />
               <span>Cursed Apple Dossier</span>
             </div>
 
             {loreParagraphs.length > 0 ? (
-              <div className="max-w-3xl space-y-4 text-base leading-8 text-gray-200">
+              <div className="space-y-4 text-base leading-8 text-[#334155] dark:text-slate-200">
                 {loreParagraphs.map((paragraph, index) => (
                   <p key={index}>{paragraph}</p>
                 ))}
               </div>
             ) : (
-              <p className="text-sm italic text-gray-500">
+              <p className="text-sm italic text-[#64748B] dark:text-slate-400">
                 Official lore dossier for {hero.name} is still sealed.
               </p>
             )}
@@ -1052,9 +1032,9 @@ export default async function HeroDetailsPage({
               return (
                 <div
                   key={group.title}
-                  className="rounded-2xl border border-white/10 bg-[#121218] p-6"
+                  className="rounded-3xl border border-[#E2E8F0] bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#131A2A]"
                 >
-                  <h3 className="mb-4 border-b border-white/10 pb-3 text-sm font-bold uppercase tracking-wider text-purple-300">
+                  <h3 className="mb-4 border-b border-[#E2E8F0] pb-3 text-sm font-black uppercase tracking-wider text-[#2356D8] dark:border-slate-800 dark:text-[#60A5FA]">
                     {group.title}
                   </h3>
 
@@ -1062,12 +1042,12 @@ export default async function HeroDetailsPage({
                     {groupStats.map(({ key, stat }) => (
                       <div
                         key={key}
-                        className="rounded-xl border border-white/[0.06] bg-[#181820] p-3.5"
+                        className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 dark:border-slate-800 dark:bg-[#0B0F19]"
                       >
-                        <dt className="text-xs text-gray-400">
+                        <dt className="text-xs text-[#64748B] dark:text-slate-400">
                           {formatName(key)}
                         </dt>
-                        <dd className="mt-1 text-lg font-bold text-white">
+                        <dd className="mt-1 text-lg font-black text-[#0F172A] dark:text-white">
                           {formatValue(stat!.value!)}
                         </dd>
                       </div>
@@ -1078,8 +1058,8 @@ export default async function HeroDetailsPage({
             })}
           </div>
 
-          <details className="mt-6 rounded-2xl border border-white/10 bg-[#121218] p-5">
-            <summary className="cursor-pointer text-sm font-semibold text-gray-300 hover:text-white">
+          <details className="mt-6 rounded-3xl border border-[#E2E8F0] bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#131A2A]">
+            <summary className="cursor-pointer text-sm font-bold text-[#0F172A] dark:text-slate-200">
               View all raw starting statistics ({stats.length})
             </summary>
 
@@ -1087,10 +1067,12 @@ export default async function HeroDetailsPage({
               {stats.map(([key, stat]) => (
                 <div
                   key={key}
-                  className="rounded-xl border border-white/[0.06] bg-[#181820] p-3"
+                  className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 dark:border-slate-800 dark:bg-[#0B0F19]"
                 >
-                  <p className="text-xs text-gray-400">{formatName(key)}</p>
-                  <p className="mt-1 text-base font-bold text-white">
+                  <p className="text-xs text-[#64748B] dark:text-slate-400">
+                    {formatName(key)}
+                  </p>
+                  <p className="mt-1 text-base font-extrabold text-[#0F172A] dark:text-white">
                     {stat.value !== undefined ? formatValue(stat.value) : "—"}
                   </p>
                 </div>
@@ -1101,15 +1083,15 @@ export default async function HeroDetailsPage({
 
         {/* POPULAR ITEMS */}
         <section id="popular-items" className="scroll-mt-24">
-          <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.3em] text-purple-400">
+              <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-[#2B66F0] dark:text-[#60A5FA]">
                 Community Data
               </p>
-              <h2 className="mt-2 text-3xl font-black tracking-tight text-white md:text-4xl">
+              <h2 className="mt-1.5 text-2xl font-black tracking-tight text-[#0F172A] dark:text-white md:text-3xl">
                 Popular Items
               </h2>
-              <p className="mt-3 max-w-2xl text-sm leading-7 text-gray-400">
+              <p className="mt-2 max-w-2xl text-xs leading-6 text-[#64748B] dark:text-slate-400 md:text-sm">
                 Most-purchased upgrades by match phase with observed pick and
                 win rates.
               </p>
@@ -1117,7 +1099,7 @@ export default async function HeroDetailsPage({
 
             <Link
               href={`/builds?hero=${hero.id}`}
-              className="inline-flex items-center gap-2 rounded-xl border border-purple-500/35 bg-purple-500/10 px-4 py-2.5 text-xs font-semibold text-purple-200 transition hover:bg-purple-500/20"
+              className="inline-flex items-center gap-2 rounded-full bg-[#FFE11D] px-5 py-2.5 text-xs font-extrabold text-[#111827] transition hover:brightness-95"
             >
               <Swords size={14} />
               View Top 6 {hero.name} Builds
@@ -1160,14 +1142,16 @@ export default async function HeroDetailsPage({
               {regionalLeaderboards.map(({ label, entries }) => (
                 <div
                   key={label}
-                  className="overflow-hidden rounded-2xl border border-white/10 bg-[#121218]"
+                  className="overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white shadow-sm dark:border-slate-800 dark:bg-[#131A2A]"
                 >
-                  <div className="flex items-center gap-2 border-b border-white/10 bg-white/[0.03] px-4 py-3">
-                    <Trophy size={15} className="text-purple-400" />
-                    <h3 className="text-sm font-bold text-gray-100">{label}</h3>
+                  <div className="flex items-center gap-2 border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 dark:border-slate-800 dark:bg-[#0B0F19]">
+                    <Trophy size={15} className="text-[#FFE11D]" />
+                    <h3 className="text-sm font-black text-[#0F172A] dark:text-white">
+                      {label}
+                    </h3>
                   </div>
 
-                  <ol className="divide-y divide-white/[0.06]">
+                  <ol className="divide-y divide-[#F1F5F9] dark:divide-slate-800/80">
                     {entries.map((player, index) => {
                       const steamProfile = player.possible_account_ids
                         ?.map((accountId) => steamProfiles[accountId])
@@ -1186,7 +1170,7 @@ export default async function HeroDetailsPage({
                           key={`${player.account_name || "unknown"}-${index}`}
                           className="flex items-center gap-2.5 px-3.5 py-3"
                         >
-                          <span className="w-5 text-xs font-bold text-purple-400">
+                          <span className="w-5 text-xs font-extrabold text-[#2B66F0] dark:text-[#60A5FA]">
                             #{index + 1}
                           </span>
 
@@ -1196,7 +1180,7 @@ export default async function HeroDetailsPage({
                               target="_blank"
                               rel="noreferrer"
                               title={`Open ${playerName}'s Steam profile`}
-                              className="group flex min-w-0 flex-1 items-center gap-2 text-sm text-gray-200 transition hover:text-purple-300"
+                              className="group flex min-w-0 flex-1 items-center gap-2 text-sm font-semibold text-[#0F172A] transition hover:text-[#2356D8] dark:text-slate-200 dark:hover:text-[#60A5FA]"
                             >
                               {steamProfile?.avatarmedium ? (
                                 <img
@@ -1206,7 +1190,7 @@ export default async function HeroDetailsPage({
                                   className="h-7 w-7 shrink-0 rounded-full"
                                 />
                               ) : (
-                                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-purple-500/15 text-xs font-bold text-purple-300">
+                                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#EFF6FF] text-xs font-bold text-[#2356D8] dark:bg-blue-500/20 dark:text-[#60A5FA]">
                                   {playerName.slice(0, 1).toUpperCase()}
                                 </span>
                               )}
@@ -1218,8 +1202,8 @@ export default async function HeroDetailsPage({
                               />
                             </a>
                           ) : (
-                            <span className="flex min-w-0 flex-1 items-center gap-2 text-sm text-gray-400">
-                              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/5 text-xs font-bold text-gray-500">
+                            <span className="flex min-w-0 flex-1 items-center gap-2 text-sm text-[#64748B] dark:text-slate-400">
+                              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F1F5F9] text-xs font-bold text-[#64748B] dark:bg-slate-800 dark:text-slate-400">
                                 {playerName.slice(0, 1).toUpperCase()}
                               </span>
                               <span className="truncate">{playerName}</span>
@@ -1237,7 +1221,7 @@ export default async function HeroDetailsPage({
                             <Trophy
                               size={15}
                               aria-label="Rank unavailable"
-                              className="shrink-0 text-gray-600"
+                              className="shrink-0 text-[#CBD5E1] dark:text-slate-600"
                             />
                           )}
                         </li>
@@ -1248,11 +1232,14 @@ export default async function HeroDetailsPage({
               ))}
             </div>
           ) : (
-            <p className="rounded-2xl border border-white/10 bg-[#121218] p-6 text-sm text-gray-500">
+            <p className="rounded-3xl border border-[#E2E8F0] bg-white p-6 text-sm text-[#64748B] dark:border-slate-800 dark:bg-[#131A2A] dark:text-slate-400">
               Leaderboard data is currently unavailable for this hero.
             </p>
           )}
         </section>
+
+        {/* META MATCHUPS & SYNERGIES */}
+        <HeroMatchupsSection heroId={hero.id} heroName={hero.name} />
 
         {/* LEVEL PROGRESSION & TECHNICAL */}
         <section id="progression" className="scroll-mt-24 space-y-6">
@@ -1262,8 +1249,8 @@ export default async function HeroDetailsPage({
             subtitle="Soul thresholds and bonus upgrades earned at each boon level."
           />
 
-          <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#121218]">
-            <div className="grid grid-cols-3 border-b border-white/10 bg-white/[0.04] px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-gray-400">
+          <div className="overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white shadow-sm dark:border-slate-800 dark:bg-[#131A2A]">
+            <div className="grid grid-cols-3 border-b border-[#E2E8F0] bg-[#F8FAFC] px-5 py-3.5 text-xs font-extrabold uppercase tracking-wider text-[#64748B] dark:border-slate-800 dark:bg-[#0B0F19] dark:text-slate-400">
               <span>Level</span>
               <span>Required Souls</span>
               <span>Bonus Upgrade</span>
@@ -1273,15 +1260,15 @@ export default async function HeroDetailsPage({
               {levelEntries.map(([level, info]) => (
                 <div
                   key={level}
-                  className="grid grid-cols-3 border-b border-white/[0.05] px-5 py-3 text-sm last:border-0 hover:bg-white/[0.03]"
+                  className="grid grid-cols-3 border-b border-[#F1F5F9] px-5 py-3 text-sm last:border-0 hover:bg-[#F8FAFC] dark:border-slate-800/70 dark:hover:bg-slate-800/40"
                 >
-                  <span className="font-semibold text-white">
+                  <span className="font-bold text-[#0F172A] dark:text-white">
                     Level {level}
                   </span>
-                  <span className="text-gray-300">
+                  <span className="font-semibold text-[#B45309] dark:text-[#FFE11D]">
                     {info.required_gold?.toLocaleString("en-US") ?? "—"}
                   </span>
-                  <span className="text-gray-400">
+                  <span className="text-[#64748B] dark:text-slate-400">
                     {info.bonus_currencies?.map(formatName).join(", ") || "—"}
                   </span>
                 </div>
@@ -1289,31 +1276,41 @@ export default async function HeroDetailsPage({
             </div>
           </div>
 
-          <details className="rounded-2xl border border-white/10 bg-[#121218] p-5">
-            <summary className="cursor-pointer text-sm font-semibold text-gray-300 hover:text-white">
+          <details className="rounded-3xl border border-[#E2E8F0] bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#131A2A]">
+            <summary className="cursor-pointer text-sm font-bold text-[#0F172A] dark:text-slate-200">
               Technical identifiers (Hero ID #{hero.id} · {hero.class_name})
             </summary>
 
             <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
-              <div className="rounded-xl border border-white/10 bg-[#181820] p-3.5">
-                <p className="text-xs text-gray-400">Hero ID</p>
-                <p className="mt-1 font-bold text-white">{hero.id}</p>
+              <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 dark:border-slate-800 dark:bg-[#0B0F19]">
+                <p className="text-xs text-[#64748B] dark:text-slate-400">
+                  Hero ID
+                </p>
+                <p className="mt-1 font-extrabold text-[#0F172A] dark:text-white">
+                  {hero.id}
+                </p>
               </div>
-              <div className="rounded-xl border border-white/10 bg-[#181820] p-3.5">
-                <p className="text-xs text-gray-400">Class Name</p>
-                <p className="mt-1 truncate font-bold text-white">
+              <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 dark:border-slate-800 dark:bg-[#0B0F19]">
+                <p className="text-xs text-[#64748B] dark:text-slate-400">
+                  Class Name
+                </p>
+                <p className="mt-1 truncate font-extrabold text-[#0F172A] dark:text-white">
                   {hero.class_name}
                 </p>
               </div>
-              <div className="rounded-xl border border-white/10 bg-[#181820] p-3.5">
-                <p className="text-xs text-gray-400">Development</p>
-                <p className="mt-1 font-bold text-white">
+              <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 dark:border-slate-800 dark:bg-[#0B0F19]">
+                <p className="text-xs text-[#64748B] dark:text-slate-400">
+                  Development
+                </p>
+                <p className="mt-1 font-extrabold text-[#0F172A] dark:text-white">
                   {hero.development_state || "Unknown"}
                 </p>
               </div>
-              <div className="rounded-xl border border-white/10 bg-[#181820] p-3.5">
-                <p className="text-xs text-gray-400">Complexity</p>
-                <p className="mt-1 font-bold text-white">
+              <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 dark:border-slate-800 dark:bg-[#0B0F19]">
+                <p className="text-xs text-[#64748B] dark:text-slate-400">
+                  Complexity
+                </p>
+                <p className="mt-1 font-extrabold text-[#0F172A] dark:text-white">
                   {hero.complexity ?? "—"}
                 </p>
               </div>
@@ -1324,10 +1321,12 @@ export default async function HeroDetailsPage({
                 {Object.entries(hero.items).map(([key, value]) => (
                   <div
                     key={key}
-                    className="flex justify-between gap-2 rounded-lg border border-white/[0.06] bg-[#181820] px-3.5 py-2 text-xs"
+                    className="flex justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2 text-xs dark:border-slate-800 dark:bg-[#0B0F19]"
                   >
-                    <span className="text-gray-400">{formatName(key)}</span>
-                    <span className="truncate font-mono text-purple-300">
+                    <span className="text-[#64748B] dark:text-slate-400">
+                      {formatName(key)}
+                    </span>
+                    <span className="truncate font-mono font-semibold text-[#2356D8] dark:text-[#60A5FA]">
                       {value}
                     </span>
                   </div>
@@ -1337,40 +1336,6 @@ export default async function HeroDetailsPage({
           </details>
         </section>
       </div>
-
-      <footer className="border-t border-white/10 px-6 py-9 md:px-16">
-        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-6 md:flex-row md:items-center">
-          <div>
-            <Link href="/" className="text-xl font-black tracking-wider">
-              DEADLOCK <span className="text-purple-400">CODEX</span>
-            </Link>
-            <p className="mt-2 text-xs text-gray-600">
-              Deadlock hero dossier · {hero.name}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-6 text-sm text-gray-500">
-            <Link href="/heroes" className="hover:text-white">
-              Heroes
-            </Link>
-            <Link href={`/builds?hero=${hero.id}`} className="hover:text-white">
-              Builds
-            </Link>
-            <Link href="/items" className="hover:text-white">
-              Items
-            </Link>
-            <Link href="/guides" className="hover:text-white">
-              Guides
-            </Link>
-            <Link href="/lore" className="hover:text-white">
-              Lore
-            </Link>
-            <Link href="/news" className="hover:text-white">
-              News
-            </Link>
-          </div>
-        </div>
-      </footer>
-    </main>
+    </CodexShell>
   );
 }

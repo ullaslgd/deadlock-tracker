@@ -87,9 +87,11 @@ export const patrons: PatronProfile[] = [
     factionName: "The Amber Hand",
     entityTitle: "The Hidden King",
     alignment: "Subversion · Forgotten Spaces · Calculated Bargains",
-    accentClass: "text-amber-300",
-    borderClass: "border-amber-500/25 hover:border-amber-400/50",
-    badgeClass: "border-amber-500/30 bg-amber-500/10 text-amber-300",
+    accentClass: "text-amber-600 dark:text-amber-300",
+    borderClass:
+      "border-amber-200 hover:border-amber-400 dark:border-amber-500/30 dark:hover:border-amber-400/60",
+    badgeClass:
+      "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300",
     summary:
       "Rooted in the shadows and forgotten corners of the city, the Amber Hand favors patience, leverage, and quiet manipulation. Its cultists historically preached measured control over the Astral Gate—though every pact with the Hidden King carries a steep, unspoken price.",
     motives: [
@@ -103,9 +105,11 @@ export const patrons: PatronProfile[] = [
     factionName: "The Sapphire Flame",
     entityTitle: "The Archmother",
     alignment: "Relentless Will · Devouring Fire · Inevitable Order",
-    accentClass: "text-sky-300",
-    borderClass: "border-sky-500/25 hover:border-sky-400/50",
-    badgeClass: "border-sky-500/30 bg-sky-500/10 text-sky-300",
+    accentClass: "text-[#2B66F0] dark:text-[#60A5FA]",
+    borderClass:
+      "border-blue-200 hover:border-[#2B66F0] dark:border-blue-500/30 dark:hover:border-blue-400/60",
+    badgeClass:
+      "border-blue-200 bg-blue-50 text-[#2B66F0] dark:border-blue-500/30 dark:bg-blue-500/15 dark:text-blue-300",
     summary:
       "Those who peered into the Sapphire Flame's domain beheld endless, consuming blue fire. Driven by an impatient, uncompromising hunger to enter reality, the Archmother demands obedience and frames her conquest as rightful dominion over a fractured city.",
     motives: [

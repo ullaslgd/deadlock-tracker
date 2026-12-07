@@ -31,9 +31,12 @@ type SortMode = "weekly_favorites" | "favorites";
 type LangMode = "0" | "all";
 
 const slotStyles: Record<string, string> = {
-  weapon: "border-amber-500/30 bg-amber-500/10 text-amber-200",
-  vitality: "border-lime-500/30 bg-lime-500/10 text-lime-200",
-  spirit: "border-purple-500/30 bg-purple-500/10 text-purple-200",
+  weapon:
+    "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200",
+  vitality:
+    "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200",
+  spirit:
+    "border-blue-200 bg-blue-50 text-blue-800 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-200",
 };
 
 function formatUpdatedDate(unixSeconds: number | null): string | null {
@@ -141,12 +144,6 @@ export default function BuildsBrowser() {
         }
         const data: FormattedBuild[] = await response.json();
         setBuildsCache((prev) => ({ ...prev, [resolvedKey]: data }));
-        if (data[0]) {
-          setExpandedBuilds((prev) => ({
-            ...prev,
-            [data[0].id]: prev[data[0].id] ?? true,
-          }));
-        }
         setBuildsStatus("ready");
       } catch {
         if (!controller.signal.aborted) {
@@ -191,17 +188,17 @@ export default function BuildsBrowser() {
   }
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-6">
       {/* HERO ROSTER PICKER */}
-      <section className="rounded-2xl border border-white/10 bg-[#121218] p-5 md:p-6">
+      <section className="rounded-3xl border border-[#E2E8F0] bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#131A2A] md:p-6">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-purple-400">
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#2B66F0] dark:text-[#60A5FA]">
               Select a Hero
             </p>
-            <h2 className="mt-1 text-xl font-bold text-white">
+            <h2 className="mt-1 text-xl font-black text-[#0F172A] dark:text-white">
               {heroStatus === "ready"
-                ? `Top 6 Builds for Each Hero (${heroes.length} Heroes)`
+                ? `Community Builds for Each Hero (${heroes.length} Heroes)`
                 : "Loading Deadlock Heroes..."}
             </h2>
           </div>
@@ -209,7 +206,7 @@ export default function BuildsBrowser() {
           <div className="relative w-full md:max-w-xs">
             <Search
               size={16}
-              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500"
+              className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#94A3B8]"
             />
             <input
               type="search"
@@ -217,30 +214,30 @@ export default function BuildsBrowser() {
               value={heroSearch}
               onChange={(event) => setHeroSearch(event.target.value)}
               placeholder="Find a hero..."
-              className="w-full rounded-xl border border-white/10 bg-[#0b0b10] py-2.5 pl-10 pr-4 text-sm text-white outline-none transition placeholder:text-gray-500 focus:border-purple-500/60"
+              className="w-full rounded-full border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 pl-10 pr-4 text-sm text-[#0F172A] outline-none transition placeholder:text-[#94A3B8] focus:border-[#2B66F0] dark:border-slate-800 dark:bg-[#0B0F19] dark:text-white dark:placeholder:text-slate-500"
             />
           </div>
         </div>
 
         {heroStatus === "error" && (
-          <p className="mt-4 text-sm text-red-400">
+          <p className="mt-4 text-sm font-medium text-rose-600 dark:text-rose-400">
             Unable to load hero roster right now.
           </p>
         )}
 
         {heroStatus === "loading" && (
-          <div className="mt-5 grid grid-cols-4 gap-2 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-11">
-            {Array.from({ length: 11 }).map((_, index) => (
+          <div className="mt-5 grid grid-cols-3 gap-2.5 sm:grid-cols-5 md:grid-cols-7 xl:grid-cols-10">
+            {Array.from({ length: 10 }).map((_, index) => (
               <div
                 key={index}
-                className="h-16 animate-pulse rounded-xl border border-white/10 bg-white/5"
+                className="h-14 animate-pulse rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] dark:border-slate-800 dark:bg-[#0B0F19]"
               />
             ))}
           </div>
         )}
 
         {heroStatus === "ready" && (
-          <div className="mt-5 grid max-h-64 grid-cols-3 gap-2 overflow-y-auto pr-1 sm:grid-cols-5 md:grid-cols-7 lg:grid-cols-9">
+          <div className="mt-5 grid max-h-64 grid-cols-2 gap-2 overflow-y-auto pr-1 sm:grid-cols-4 md:grid-cols-6 xl:grid-cols-8">
             {visibleHeroes.map((hero) => {
               const portrait =
                 hero.images?.icon_hero_card_webp ||
@@ -252,13 +249,13 @@ export default function BuildsBrowser() {
                   key={hero.id}
                   type="button"
                   onClick={() => selectHero(hero.id)}
-                  className={`group flex items-center gap-2 rounded-xl border p-1.5 text-left transition ${
+                  className={`group flex items-center gap-2 rounded-2xl border p-1.5 text-left transition ${
                     isSelected
-                      ? "border-purple-400 bg-purple-500/20 text-white ring-1 ring-purple-400/50"
-                      : "border-white/10 bg-[#181820] text-gray-300 hover:border-white/30 hover:text-white"
+                      ? "border-[#2B66F0] bg-[#2B66F0] text-white shadow-sm"
+                      : "border-[#E2E8F0] bg-[#F8FAFC] text-[#334155] hover:border-[#2B66F0]/50 hover:bg-white dark:border-slate-800 dark:bg-[#0B0F19] dark:text-slate-200 dark:hover:bg-[#192236]"
                   }`}
                 >
-                  <div className="h-10 w-8 shrink-0 overflow-hidden rounded-lg bg-black">
+                  <div className="h-10 w-8 shrink-0 overflow-hidden rounded-xl bg-[#0F131D]">
                     {portrait && (
                       <img
                         src={portrait}
@@ -268,7 +265,7 @@ export default function BuildsBrowser() {
                       />
                     )}
                   </div>
-                  <span className="truncate text-xs font-semibold">
+                  <span className="truncate text-xs font-bold">
                     {hero.name}
                   </span>
                 </button>
@@ -280,10 +277,10 @@ export default function BuildsBrowser() {
 
       {/* ACTIVE HERO HEADER + CONTROLS */}
       {activeHero && (
-        <section className="space-y-6">
-          <div className="flex flex-col justify-between gap-5 rounded-2xl border border-white/10 bg-[#14141b] p-6 md:flex-row md:items-center">
+        <section className="space-y-5">
+          <div className="flex flex-col justify-between gap-5 rounded-3xl border border-[#E2E8F0] bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#131A2A] md:flex-row md:items-center">
             <div className="flex items-center gap-4">
-              <div className="h-20 w-16 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-black">
+              <div className="h-20 w-16 shrink-0 overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#0F131D] dark:border-slate-700">
                 {(activeHero.images?.icon_hero_card_webp ||
                   activeHero.images?.icon_hero_card) && (
                   <img
@@ -298,15 +295,17 @@ export default function BuildsBrowser() {
               </div>
 
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.25em] text-purple-400">
-                  Top 6 Builds
+                <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#2B66F0] dark:text-[#60A5FA]">
+                  {activeBuilds
+                    ? `${activeBuilds.length} Community Builds`
+                    : "Community Builds"}
                 </p>
-                <h3 className="mt-1 text-3xl font-black text-white">
+                <h3 className="mt-1 text-3xl font-black text-[#0F172A] dark:text-white">
                   {activeHero.name}
                 </h3>
                 <Link
                   href={`/heroes/${activeHero.id}`}
-                  className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-purple-300 transition hover:text-white"
+                  className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-[#2B66F0] transition hover:underline dark:text-[#60A5FA]"
                 >
                   View hero stats &amp; popular items
                   <ArrowUpRight size={13} />
@@ -321,14 +320,14 @@ export default function BuildsBrowser() {
                   setRetryTick(0);
                   setSortMode("weekly_favorites");
                 }}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition ${
+                className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-bold transition ${
                   sortMode === "weekly_favorites"
-                    ? "border-purple-400 bg-purple-500/20 text-purple-200"
-                    : "border-white/10 bg-white/[0.03] text-gray-400 hover:text-white"
+                    ? "border-[#2B66F0] bg-[#2B66F0] text-white shadow-sm"
+                    : "border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#2B66F0]/40 hover:text-[#0F172A] dark:border-slate-800 dark:bg-[#0B0F19] dark:text-slate-300 dark:hover:text-white"
                 }`}
               >
                 <Flame size={13} />
-                Weekly Top 6
+                Weekly Top
               </button>
               <button
                 type="button"
@@ -336,14 +335,14 @@ export default function BuildsBrowser() {
                   setRetryTick(0);
                   setSortMode("favorites");
                 }}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition ${
+                className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-bold transition ${
                   sortMode === "favorites"
-                    ? "border-purple-400 bg-purple-500/20 text-purple-200"
-                    : "border-white/10 bg-white/[0.03] text-gray-400 hover:text-white"
+                    ? "border-[#2B66F0] bg-[#2B66F0] text-white shadow-sm"
+                    : "border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#2B66F0]/40 hover:text-[#0F172A] dark:border-slate-800 dark:bg-[#0B0F19] dark:text-slate-300 dark:hover:text-white"
                 }`}
               >
                 <Heart size={13} />
-                All-Time Top 6
+                All-Time Top
               </button>
               <button
                 type="button"
@@ -351,7 +350,7 @@ export default function BuildsBrowser() {
                   setRetryTick(0);
                   setLangMode((prev) => (prev === "0" ? "all" : "0"));
                 }}
-                className="rounded-full border border-white/15 bg-white/[0.03] px-3.5 py-2 text-xs font-semibold text-gray-300 transition hover:border-purple-400/50 hover:text-white"
+                className="rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-2 text-xs font-bold text-[#475569] transition hover:border-[#2B66F0]/40 hover:text-[#0F172A] dark:border-slate-800 dark:bg-[#0B0F19] dark:text-slate-300 dark:hover:text-white"
               >
                 {langMode === "0" ? "Language: English First" : "Language: All"}
               </button>
@@ -360,11 +359,11 @@ export default function BuildsBrowser() {
 
           {/* LOADING STATE */}
           {!activeBuilds && buildsStatus === "loading" && (
-            <div className="space-y-4">
+            <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
               {Array.from({ length: 6 }).map((_, index) => (
                 <div
                   key={index}
-                  className="h-32 animate-pulse rounded-2xl border border-white/10 bg-[#141419]"
+                  className="h-36 animate-pulse rounded-3xl border border-[#E2E8F0] bg-white dark:border-slate-800 dark:bg-[#131A2A]"
                 />
               ))}
             </div>
@@ -372,14 +371,14 @@ export default function BuildsBrowser() {
 
           {/* ERROR STATE */}
           {!activeBuilds && buildsStatus === "error" && (
-            <div className="rounded-2xl border border-white/10 bg-[#141419] p-8 text-center">
-              <p className="text-sm text-gray-300">
+            <div className="rounded-3xl border border-[#E2E8F0] bg-white p-8 text-center shadow-sm dark:border-slate-800 dark:bg-[#131A2A]">
+              <p className="text-sm text-[#475569] dark:text-slate-300">
                 Could not load builds for {activeHero.name}.
               </p>
               <button
                 type="button"
                 onClick={() => setRetryTick((prev) => prev + 1)}
-                className="mt-4 inline-flex items-center gap-2 rounded-lg bg-purple-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-purple-500"
+                className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#2B66F0] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#1E54D6]"
               >
                 <RefreshCw size={14} />
                 Retry
@@ -389,20 +388,20 @@ export default function BuildsBrowser() {
 
           {/* EMPTY STATE */}
           {activeBuilds && activeBuilds.length === 0 && (
-            <p className="rounded-2xl border border-white/10 bg-[#141419] p-8 text-center text-sm text-gray-400">
+            <p className="rounded-3xl border border-[#E2E8F0] bg-white p-8 text-center text-sm text-[#64748B] shadow-sm dark:border-slate-800 dark:bg-[#131A2A] dark:text-slate-400">
               No published builds found for {activeHero.name} yet.
             </p>
           )}
 
-          {/* TOP 6 BUILDS LIST */}
+          {/* TOP BUILDS GRID */}
           {activeBuilds && activeBuilds.length > 0 && (
-            <div className="space-y-4">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 xl:items-start">
               {activeBuilds.map((build, index) => {
                 const isOpen = Boolean(expandedBuilds[build.id]);
                 const updatedLabel = formatUpdatedDate(build.updatedAt);
                 const previewItems = build.groups
                   .flatMap((group) => group.items)
-                  .slice(0, 8);
+                  .slice(0, 6);
                 const favCount =
                   sortMode === "favorites" && build.totalFavorites > 0
                     ? build.totalFavorites
@@ -411,38 +410,40 @@ export default function BuildsBrowser() {
                 return (
                   <article
                     key={build.id}
-                    className="rounded-2xl border border-white/10 bg-[#141419] p-6 transition hover:border-purple-500/40"
+                    className={`rounded-3xl border border-[#E2E8F0] bg-white p-6 shadow-sm transition hover:border-[#2B66F0]/40 dark:border-slate-800 dark:bg-[#131A2A] ${
+                      isOpen ? "md:col-span-2 xl:col-span-3" : ""
+                    }`}
                   >
                     <div className="flex flex-col justify-between gap-4 md:flex-row md:items-start">
                       <div className="min-w-0 space-y-2">
                         <div className="flex flex-wrap items-center gap-2">
                           <span
-                            className={`rounded-full border px-2.5 py-0.5 text-xs font-black ${
+                            className={`rounded-full px-3 py-0.5 text-xs font-black ${
                               index === 0
-                                ? "border-amber-400/40 bg-amber-500/15 text-amber-300"
-                                : "border-purple-400/30 bg-purple-500/10 text-purple-300"
+                                ? "bg-[#FFE11D] text-[#111827]"
+                                : "bg-[#EFF4FF] text-[#2B66F0] dark:bg-blue-950/60 dark:text-blue-300"
                             }`}
                           >
                             #{index + 1}
                           </span>
                           {build.rankLabel && (
-                            <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-xs font-semibold text-gray-200">
-                              <Trophy size={11} className="text-purple-400" />
+                            <span className="inline-flex items-center gap-1 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-0.5 text-xs font-semibold text-[#334155] dark:border-slate-700 dark:bg-[#0B0F19] dark:text-slate-200">
+                              <Trophy size={11} className="text-[#2B66F0] dark:text-[#60A5FA]" />
                               {build.rankLabel}
                             </span>
                           )}
                           {updatedLabel && (
-                            <span className="text-xs text-gray-500">
+                            <span className="text-xs text-[#64748B] dark:text-slate-400">
                               Updated {updatedLabel}
                             </span>
                           )}
                         </div>
 
-                        <h4 className="break-words text-xl font-black text-white">
+                        <h4 className="break-words text-xl font-black text-[#0F172A] dark:text-white">
                           {build.name}
                         </h4>
 
-                        <div className="flex flex-wrap items-center gap-3 text-xs text-gray-300">
+                        <div className="flex flex-wrap items-center gap-3 text-xs text-[#475569] dark:text-slate-300">
                           <span className="inline-flex items-center gap-2">
                             {build.authorAvatar && (
                               <img
@@ -451,10 +452,10 @@ export default function BuildsBrowser() {
                                 className="h-5 w-5 rounded-full"
                               />
                             )}
-                            <span>{build.authorName}</span>
+                            <span className="font-semibold">{build.authorName}</span>
                           </span>
-                          <span className="text-gray-600">·</span>
-                          <span className="font-semibold text-purple-300">
+                          <span className="text-[#CBD5E1] dark:text-slate-600">·</span>
+                          <span className="font-bold text-[#2B66F0] dark:text-[#60A5FA]">
                             {favCount.toLocaleString("en-US")}{" "}
                             {sortMode === "favorites" &&
                             build.totalFavorites > 0
@@ -468,11 +469,11 @@ export default function BuildsBrowser() {
                         <button
                           type="button"
                           onClick={() => void copyBuildId(build.id)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-black/40 px-3 py-2 text-xs font-semibold text-gray-200 transition hover:border-purple-400/60 hover:text-white"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2 text-xs font-bold text-[#334155] transition hover:border-[#2B66F0] hover:text-[#2B66F0] dark:border-slate-700 dark:bg-[#0B0F19] dark:text-slate-200"
                         >
                           {copiedId === build.id ? (
                             <>
-                              <Check size={13} className="text-emerald-400" />
+                              <Check size={13} className="text-emerald-500" />
                               Copied {build.id}
                             </>
                           ) : (
@@ -487,7 +488,7 @@ export default function BuildsBrowser() {
                           type="button"
                           aria-expanded={isOpen}
                           onClick={() => toggleBuild(build.id)}
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-purple-600/20 px-3.5 py-2 text-xs font-semibold text-purple-200 transition hover:bg-purple-600/35"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-[#2B66F0] px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#1E54D6]"
                         >
                           {isOpen ? "Hide items" : "View build"}
                           <ChevronDown
@@ -500,14 +501,14 @@ export default function BuildsBrowser() {
 
                     {/* COMPACT ITEM STRIP WHEN COLLAPSED */}
                     {!isOpen && previewItems.length > 0 && (
-                      <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-white/5 pt-4">
+                      <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#E2E8F0] pt-4 dark:border-slate-800">
                         {previewItems.map((item, itemIdx) => (
                           <span
                             key={`${item.id}-${itemIdx}`}
                             title={item.name}
-                            className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 text-xs ${
+                            className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1 text-xs font-semibold ${
                               (item.slot && slotStyles[item.slot]) ||
-                              "border-white/10 bg-white/5 text-gray-300"
+                              "border-[#E2E8F0] bg-[#F8FAFC] text-[#334155] dark:border-slate-700 dark:bg-[#0B0F19] dark:text-slate-200"
                             }`}
                           >
                             {item.image && (
@@ -528,15 +529,15 @@ export default function BuildsBrowser() {
 
                     {/* FULL EXPANDED BUILD DETAILS */}
                     {isOpen && (
-                      <div className="mt-5 space-y-5 border-t border-white/10 pt-5">
+                      <div className="mt-5 space-y-5 border-t border-[#E2E8F0] pt-5 dark:border-slate-800">
                         {build.description && (
-                          <p className="break-words text-sm leading-6 text-gray-300">
+                          <p className="break-words text-sm leading-6 text-[#475569] dark:text-slate-300">
                             {build.description}
                           </p>
                         )}
 
                         {build.groups.length === 0 ? (
-                          <p className="text-sm text-gray-500">
+                          <p className="text-sm text-[#64748B] dark:text-slate-400">
                             No item groups published for this build.
                           </p>
                         ) : (
@@ -544,16 +545,16 @@ export default function BuildsBrowser() {
                             {build.groups.map((group, groupIndex) => (
                               <div key={`${group.name}-${groupIndex}`}>
                                 <div className="mb-2.5 flex flex-wrap items-baseline gap-2">
-                                  <h5 className="text-sm font-bold uppercase tracking-wider text-white">
+                                  <h5 className="text-sm font-extrabold uppercase tracking-wider text-[#0F172A] dark:text-white">
                                     {group.name}
                                   </h5>
                                   {group.optional && (
-                                    <span className="rounded bg-white/10 px-2 py-0.5 text-[10px] font-semibold uppercase text-gray-300">
+                                    <span className="rounded-full bg-[#F1F5F9] px-2 py-0.5 text-[10px] font-bold uppercase text-[#475569] dark:bg-slate-800 dark:text-slate-300">
                                       Optional
                                     </span>
                                   )}
                                   {group.description && (
-                                    <span className="text-xs text-gray-400">
+                                    <span className="text-xs text-[#64748B] dark:text-slate-400">
                                       — {group.description}
                                     </span>
                                   )}
@@ -564,9 +565,9 @@ export default function BuildsBrowser() {
                                     <div
                                       key={`${item.id}-${itemIndex}`}
                                       title={item.annotation || item.name}
-                                      className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs ${
+                                      className={`flex items-center gap-2 rounded-2xl border px-3 py-2 text-xs ${
                                         (item.slot && slotStyles[item.slot]) ||
-                                        "border-white/15 bg-white/5 text-gray-200"
+                                        "border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] dark:border-slate-700 dark:bg-[#0B0F19] dark:text-slate-200"
                                       }`}
                                     >
                                       {item.image && (
@@ -578,11 +579,11 @@ export default function BuildsBrowser() {
                                         />
                                       )}
                                       <div>
-                                        <p className="font-semibold">
+                                        <p className="font-bold">
                                           {item.name}
                                         </p>
                                         {item.cost != null && (
-                                          <p className="text-[10px] opacity-75">
+                                          <p className="text-[10px] opacity-80">
                                             {item.cost.toLocaleString("en-US")}{" "}
                                             souls
                                           </p>

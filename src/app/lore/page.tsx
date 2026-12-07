@@ -10,6 +10,7 @@ import {
   ScrollText,
   Sparkles,
 } from "lucide-react";
+import CodexShell from "@/app/components/CodexShell";
 import HeroLoreArchive from "./HeroLoreArchive";
 import {
   factions,
@@ -34,89 +35,68 @@ const sectionLinks = [
 
 export default function LorePage() {
   return (
-    <main className="min-h-screen bg-[#08080b] text-white">
-      <header className="sticky top-0 z-40 flex h-20 items-center justify-between border-b border-white/10 bg-[#08080b]/90 px-6 backdrop-blur-xl md:px-16">
-        <Link href="/" className="text-lg font-black tracking-wider">
-          DEADLOCK <span className="text-purple-400">CODEX</span>
-        </Link>
+    <CodexShell activeNav="lore">
+      <div className="w-full space-y-8">
+        {/* HERO BANNER */}
+        <section className="relative overflow-hidden rounded-3xl border border-slate-800 bg-[#0F131D] p-7 text-white shadow-xl lg:p-9">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-70"
+            style={{ backgroundImage: "url('/images/lore-banner.jpg')" }}
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B0F19]/95 via-[#0B0F19]/75 to-transparent" />
 
-        <nav
-          aria-label="Primary navigation"
-          className="hidden items-center gap-7 text-sm text-gray-400 md:flex"
-        >
-          <Link href="/heroes" className="transition hover:text-white">
-            Heroes
-          </Link>
-          <Link href="/builds" className="transition hover:text-white">
-            Builds
-          </Link>
-          <Link href="/items" className="transition hover:text-white">
-            Items
-          </Link>
-          <Link href="/guides" className="transition hover:text-white">
-            Guides
-          </Link>
-          <Link href="/lore" className="font-semibold text-purple-300">
-            Lore
-          </Link>
-        </nav>
-      </header>
+          <div className="relative z-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold backdrop-blur-sm">
+                <ScrollText size={13} className="text-[#FFE11D]" />
+                <span>The World of Deadlock</span>
+              </div>
 
-      {/* HERO BANNER */}
-      <section className="relative overflow-hidden border-b border-white/10 bg-[linear-gradient(90deg,#08080b_15%,#08080be6_55%,#08080b66),url('/images/lore-banner.jpg')] bg-cover bg-center px-6 py-20 md:px-16 md:py-28">
-        <div className="mx-auto max-w-6xl">
-          <div className="flex items-center gap-3 text-purple-400">
-            <ScrollText size={20} />
-            <p className="text-xs font-bold uppercase tracking-[0.35em]">
-              The World of Deadlock
-            </p>
-          </div>
+              <h1 className="mt-4 text-3xl font-black leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+                Every hero has a story.{" "}
+                <span className="text-[#FFE11D]">Every story has a secret.</span>
+              </h1>
 
-          <h1 className="mt-5 max-w-3xl text-4xl font-black uppercase leading-tight md:text-6xl">
-            Every hero has a story.
-            <br />
-            <span className="text-purple-400">Every story has a secret.</span>
-          </h1>
-
-          <p className="mt-6 max-w-2xl text-base leading-8 text-gray-300 md:text-lg">
-            Step into the Cursed Apple—an occult-noir New York reshaped by the
-            First Maelstrom, contested by corporate empires and secret societies,
-            and caught between two cosmic Patrons fighting to cross the Astral
-            Gate.
-          </p>
-
-          <div className="mt-8 flex flex-wrap gap-2.5">
-            {sectionLinks.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="rounded-full border border-white/15 bg-black/50 px-4 py-2 text-xs font-semibold text-gray-200 backdrop-blur-sm transition hover:border-purple-400/60 hover:text-purple-200"
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <div className="mx-auto max-w-6xl space-y-24 px-6 py-16 md:py-20">
-        {/* THE CURSED APPLE */}
-        <section id="cursed-apple" className="scroll-mt-24">
-          <div className="mb-10 max-w-2xl">
-            <div className="flex items-center gap-2.5 text-purple-400">
-              <Compass size={18} />
-              <p className="text-xs font-bold uppercase tracking-[0.3em]">
-                Occult Metropolis
+              <p className="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">
+                Step into the Cursed Apple—an occult-noir New York reshaped by the
+                First Maelstrom, contested by corporate empires and secret societies,
+                and caught between two cosmic Patrons fighting to cross the Astral
+                Gate.
               </p>
             </div>
-            <h2 className="mt-3 text-3xl font-black md:text-4xl">
-              Welcome to the Cursed Apple
-            </h2>
-            <p className="mt-4 leading-7 text-gray-400">
-              Beneath Central Park lies a bridge to another plane. Around it,
-              twentieth-century Manhattan grew into a city of Art Deco towers,
-              blood wards, and supernatural street traffic where magic is both
-              commerce and weapon.
+
+            <div className="flex flex-wrap gap-2">
+              {sectionLinks.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="rounded-full bg-white/15 px-4 py-2 text-xs font-bold text-white backdrop-blur-sm transition hover:bg-[#FFE11D] hover:text-[#111827]"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* THE CURSED APPLE */}
+        <section id="cursed-apple" className="scroll-mt-24 space-y-5">
+          <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
+            <div>
+              <div className="flex items-center gap-2 text-[#2B66F0] dark:text-[#60A5FA]">
+                <Compass size={17} />
+                <p className="text-xs font-extrabold uppercase tracking-[0.22em]">
+                  Occult Metropolis
+                </p>
+              </div>
+              <h2 className="mt-1 text-2xl font-black text-[#0F172A] dark:text-white md:text-3xl">
+                Welcome to the Cursed Apple
+              </h2>
+            </div>
+            <p className="max-w-xl text-sm text-[#475569] dark:text-slate-300">
+              Beneath Central Park lies a bridge to another plane where Art Deco
+              skylines, blood wards, and street pacts intertwine.
             </p>
           </div>
 
@@ -124,15 +104,15 @@ export default function LorePage() {
             {worldPillars.map((pillar) => (
               <div
                 key={pillar.title}
-                className="rounded-2xl border border-white/10 bg-[#141419] p-6 transition hover:border-purple-500/40"
+                className="rounded-3xl border border-[#E2E8F0] bg-white p-6 shadow-sm transition hover:border-[#2B66F0]/50 dark:border-slate-800 dark:bg-[#131A2A]"
               >
-                <p className="text-xs font-bold uppercase tracking-[0.25em] text-purple-400">
+                <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#2B66F0] dark:text-[#60A5FA]">
                   {pillar.eyebrow}
                 </p>
-                <h3 className="mt-3 text-xl font-bold text-white">
+                <h3 className="mt-2.5 text-xl font-black text-[#0F172A] dark:text-white">
                   {pillar.title}
                 </h3>
-                <p className="mt-3 text-sm leading-7 text-gray-300">
+                <p className="mt-2.5 text-sm leading-6 text-[#475569] dark:text-slate-300">
                   {pillar.description}
                 </p>
               </div>
@@ -141,105 +121,109 @@ export default function LorePage() {
         </section>
 
         {/* MAELSTROM TIMELINE */}
-        <section id="maelstrom" className="scroll-mt-24">
-          <div className="mb-10 max-w-2xl">
-            <div className="flex items-center gap-2.5 text-purple-400">
-              <History size={18} />
-              <p className="text-xs font-bold uppercase tracking-[0.3em]">
-                Chronicle
-              </p>
+        <section id="maelstrom" className="scroll-mt-24 space-y-5">
+          <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
+            <div>
+              <div className="flex items-center gap-2 text-[#2B66F0] dark:text-[#60A5FA]">
+                <History size={17} />
+                <p className="text-xs font-extrabold uppercase tracking-[0.22em]">
+                  Chronicle
+                </p>
+              </div>
+              <h2 className="mt-1 text-2xl font-black text-[#0F172A] dark:text-white md:text-3xl">
+                From the First Maelstrom to the Ritual
+              </h2>
             </div>
-            <h2 className="mt-3 text-3xl font-black md:text-4xl">
-              From the First Maelstrom to the Ritual
-            </h2>
-            <p className="mt-4 leading-7 text-gray-400">
+            <p className="max-w-xl text-sm text-[#475569] dark:text-slate-300">
               Whenever the Maelstrom returns, the veil between worlds wears thin.
-              What began as a hidden underworld became the defining force of
-              modern civilization.
             </p>
           </div>
 
-          <ol className="relative space-y-6 border-l border-purple-500/30 pl-6 md:pl-8">
-            {maelstromTimeline.map((event) => (
+          <ol className="grid gap-5 md:grid-cols-2">
+            {maelstromTimeline.map((event, idx) => (
               <li
                 key={event.title}
-                className="relative rounded-2xl border border-white/10 bg-[#141419] p-6"
+                className="flex flex-col justify-between rounded-3xl border border-[#E2E8F0] bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#131A2A]"
               >
-                <span
-                  aria-hidden="true"
-                  className="absolute -left-[31px] top-7 h-3 w-3 rounded-full border-2 border-purple-400 bg-[#08080b] md:-left-[39px]"
-                />
-                <p className="text-xs font-bold uppercase tracking-[0.25em] text-purple-400">
-                  {event.era}
-                </p>
-                <h3 className="mt-2 text-xl font-bold text-white">
-                  {event.title}
-                </h3>
-                <p className="mt-2 text-sm font-medium text-gray-200">
-                  {event.summary}
-                </p>
-                <p className="mt-3 text-sm leading-7 text-gray-400">
-                  {event.detail}
-                </p>
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded-full bg-[#EFF4FF] px-3 py-1 text-xs font-extrabold text-[#2B66F0] dark:bg-blue-950/60 dark:text-blue-300">
+                      {event.era}
+                    </span>
+                    <span className="text-xs font-black text-[#94A3B8] dark:text-slate-500">
+                      0{idx + 1}
+                    </span>
+                  </div>
+                  <h3 className="mt-3 text-xl font-black text-[#0F172A] dark:text-white">
+                    {event.title}
+                  </h3>
+                  <p className="mt-2 text-sm font-bold text-[#334155] dark:text-slate-200">
+                    {event.summary}
+                  </p>
+                  <p className="mt-2.5 text-sm leading-6 text-[#475569] dark:text-slate-300">
+                    {event.detail}
+                  </p>
+                </div>
               </li>
             ))}
           </ol>
         </section>
 
         {/* THE PATRONS */}
-        <section id="patrons" className="scroll-mt-24">
-          <div className="mb-10 max-w-2xl">
-            <div className="flex items-center gap-2.5 text-purple-400">
-              <Sparkles size={18} />
-              <p className="text-xs font-bold uppercase tracking-[0.3em]">
-                The Cosmic Proxy War
-              </p>
+        <section id="patrons" className="scroll-mt-24 space-y-5">
+          <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
+            <div>
+              <div className="flex items-center gap-2 text-[#2B66F0] dark:text-[#60A5FA]">
+                <Sparkles size={17} />
+                <p className="text-xs font-extrabold uppercase tracking-[0.22em]">
+                  The Cosmic Proxy War
+                </p>
+              </div>
+              <h2 className="mt-1 text-2xl font-black text-[#0F172A] dark:text-white md:text-3xl">
+                The Two Patrons
+              </h2>
             </div>
-            <h2 className="mt-3 text-3xl font-black md:text-4xl">
-              The Two Patrons
-            </h2>
-            <p className="mt-4 leading-7 text-gray-400">
-              Every match is a contested summoning ritual. Two opposing
-              interdimensional entities bind teams of six champions to destroy
-              their rival&apos;s anchor and claim passage into the mortal world.
+            <p className="max-w-xl text-sm text-[#475569] dark:text-slate-300">
+              Every match is a contested summoning ritual to claim passage into the
+              mortal world.
             </p>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid gap-5 lg:grid-cols-2">
             {patrons.map((patron) => {
               const Icon = patron.id === "amber-hand" ? Hand : Flame;
 
               return (
                 <article
                   key={patron.id}
-                  className={`rounded-2xl border bg-[#141419] p-7 transition ${patron.borderClass}`}
+                  className={`rounded-3xl border bg-white p-7 shadow-sm transition dark:bg-[#131A2A] ${patron.borderClass}`}
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <span
-                        className={`inline-flex rounded-full border px-3 py-1 text-xs font-semibold ${patron.badgeClass}`}
+                        className={`inline-flex rounded-full border px-3 py-1 text-xs font-bold ${patron.badgeClass}`}
                       >
                         {patron.factionName}
                       </span>
-                      <h3 className="mt-4 text-2xl font-black text-white">
+                      <h3 className="mt-3 text-2xl font-black text-[#0F172A] dark:text-white">
                         {patron.entityTitle}
                       </h3>
-                      <p className="mt-1 text-xs uppercase tracking-[0.2em] text-gray-400">
+                      <p className="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#64748B] dark:text-slate-400">
                         {patron.alignment}
                       </p>
                     </div>
                     <div
-                      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-black/50 ${patron.accentClass}`}
+                      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] dark:border-slate-700 dark:bg-[#0B0F19] ${patron.accentClass}`}
                     >
                       <Icon size={22} />
                     </div>
                   </div>
 
-                  <p className="mt-5 text-sm leading-7 text-gray-300">
+                  <p className="mt-4 text-sm leading-6 text-[#475569] dark:text-slate-300">
                     {patron.summary}
                   </p>
 
-                  <ul className="mt-5 space-y-2.5 border-t border-white/10 pt-5 text-sm text-gray-300">
+                  <ul className="mt-5 space-y-2 border-t border-[#E2E8F0] pt-4 text-sm text-[#334155] dark:border-slate-800 dark:text-slate-300">
                     {patron.motives.map((motive) => (
                       <li key={motive} className="flex gap-2.5">
                         <span
@@ -257,21 +241,22 @@ export default function LorePage() {
         </section>
 
         {/* FACTIONS & POWER BROKERS */}
-        <section id="factions" className="scroll-mt-24">
-          <div className="mb-10 max-w-2xl">
-            <div className="flex items-center gap-2.5 text-purple-400">
-              <Building2 size={18} />
-              <p className="text-xs font-bold uppercase tracking-[0.3em]">
-                Power Brokers
-              </p>
+        <section id="factions" className="scroll-mt-24 space-y-5">
+          <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
+            <div>
+              <div className="flex items-center gap-2 text-[#2B66F0] dark:text-[#60A5FA]">
+                <Building2 size={17} />
+                <p className="text-xs font-extrabold uppercase tracking-[0.22em]">
+                  Power Brokers
+                </p>
+              </div>
+              <h2 className="mt-1 text-2xl font-black text-[#0F172A] dark:text-white md:text-3xl">
+                Factions &amp; Institutions
+              </h2>
             </div>
-            <h2 className="mt-3 text-3xl font-black md:text-4xl">
-              Factions & Institutions
-            </h2>
-            <p className="mt-4 leading-7 text-gray-400">
-              Beyond the Patrons, earthly empires, regulators, and secret
-              orders compete to weaponize or contain the occult tide sweeping
-              through New York.
+            <p className="max-w-xl text-sm text-[#475569] dark:text-slate-300">
+              Earthly empires, regulators, and secret orders competing over the
+              occult tide in New York.
             </p>
           </div>
 
@@ -279,25 +264,25 @@ export default function LorePage() {
             {factions.map((faction) => (
               <article
                 key={faction.name}
-                className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#141419] p-6 transition hover:border-purple-500/40"
+                className="flex flex-col justify-between rounded-3xl border border-[#E2E8F0] bg-white p-6 shadow-sm transition hover:border-[#2B66F0]/50 dark:border-slate-800 dark:bg-[#131A2A]"
               >
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-purple-400">
+                  <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#2B66F0] dark:text-[#60A5FA]">
                     {faction.subtitle}
                   </p>
-                  <h3 className="mt-2 text-2xl font-bold text-white">
+                  <h3 className="mt-2 text-2xl font-black text-[#0F172A] dark:text-white">
                     {faction.name}
                   </h3>
-                  <p className="mt-1 text-xs text-gray-500">
+                  <p className="mt-1 text-xs font-semibold text-[#64748B] dark:text-slate-400">
                     {faction.influence}
                   </p>
-                  <p className="mt-4 text-sm leading-7 text-gray-300">
+                  <p className="mt-4 text-sm leading-6 text-[#475569] dark:text-slate-300">
                     {faction.description}
                   </p>
                 </div>
 
-                <div className="mt-5 border-t border-white/10 pt-4 text-xs text-gray-400">
-                  <span className="font-semibold text-gray-200">
+                <div className="mt-5 border-t border-[#E2E8F0] pt-4 text-xs text-[#475569] dark:border-slate-800 dark:text-slate-400">
+                  <span className="font-bold text-[#0F172A] dark:text-white">
                     Known ties:{" "}
                   </span>
                   {faction.notableTies}
@@ -308,16 +293,16 @@ export default function LorePage() {
         </section>
 
         {/* HERO LORE ARCHIVES */}
-        <section id="hero-archives" className="scroll-mt-24">
-          <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-[0.3em] text-purple-400">
+        <section id="hero-archives" className="scroll-mt-24 space-y-5">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#2B66F0] dark:text-[#60A5FA]">
                 Character Dossiers
               </p>
-              <h2 className="mt-3 text-3xl font-black md:text-4xl">
+              <h2 className="mt-1 text-2xl font-black text-[#0F172A] dark:text-white md:text-3xl">
                 Hero Lore Archives
               </h2>
-              <p className="mt-4 leading-7 text-gray-400">
+              <p className="mt-1 text-sm text-[#475569] dark:text-slate-300">
                 Browse the playable roster&apos;s recorded backstories pulled
                 directly from the Deadlock hero catalog.
               </p>
@@ -325,44 +310,16 @@ export default function LorePage() {
 
             <Link
               href="/heroes"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-purple-300 transition hover:text-white"
+              className="inline-flex items-center gap-2 rounded-full bg-[#2B66F0] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#1E54D6]"
             >
               Open full hero roster
-              <ArrowRight size={16} />
+              <ArrowRight size={15} />
             </Link>
           </div>
 
           <HeroLoreArchive />
         </section>
       </div>
-
-      <footer className="border-t border-white/10 px-6 py-9 md:px-16">
-        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-6 md:flex-row md:items-center">
-          <div>
-            <Link href="/" className="text-xl font-black tracking-wider">
-              DEADLOCK <span className="text-purple-400">CODEX</span>
-            </Link>
-            <p className="mt-2 text-xs text-gray-600">
-              Community lore archive &amp; companion encyclopedia for Deadlock.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-6 text-sm text-gray-500">
-            <Link href="/heroes" className="hover:text-white">
-              Heroes
-            </Link>
-            <Link href="/builds" className="hover:text-white">
-              Builds
-            </Link>
-            <Link href="/items" className="hover:text-white">
-              Items
-            </Link>
-            <Link href="/guides" className="hover:text-white">
-              Guides
-            </Link>
-          </div>
-        </div>
-      </footer>
-    </main>
+    </CodexShell>
   );
 }

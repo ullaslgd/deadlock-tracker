@@ -26,15 +26,18 @@ const slotMeta: Record<
 > = {
   weapon: {
     label: "Weapon",
-    badgeClass: "border-amber-500/30 bg-amber-500/10 text-amber-300",
+    badgeClass:
+      "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300",
   },
   vitality: {
     label: "Vitality",
-    badgeClass: "border-lime-500/30 bg-lime-500/10 text-lime-300",
+    badgeClass:
+      "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300",
   },
   spirit: {
     label: "Spirit",
-    badgeClass: "border-purple-500/30 bg-purple-500/10 text-purple-300",
+    badgeClass:
+      "border-blue-200 bg-blue-50 text-[#2B66F0] dark:border-blue-500/30 dark:bg-blue-500/15 dark:text-blue-300",
   },
 };
 
@@ -100,20 +103,20 @@ export default function ItemsWhenToUse() {
   return (
     <section
       id="items-when-to-use"
-      className="scroll-mt-24 space-y-8 border-t border-white/10 pt-14"
+      className="scroll-mt-24 space-y-6 rounded-3xl border border-[#E2E8F0] bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#131A2A] md:p-8"
     >
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <div className="flex items-center gap-2 text-purple-400">
+          <div className="flex items-center gap-2 text-[#2B66F0] dark:text-[#60A5FA]">
             <ShieldAlert size={18} />
-            <p className="text-xs font-bold uppercase tracking-[0.3em]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.25em]">
               Items Guide
             </p>
           </div>
-          <h2 className="mt-2 text-3xl font-black text-white md:text-4xl">
+          <h2 className="mt-2 text-2xl font-black text-[#0F172A] dark:text-white md:text-3xl">
             When to Use Each Item
           </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-7 text-gray-400">
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-[#475569] dark:text-slate-300">
             Practical buying triggers for shop upgrades—match the problem you
             faced in your last fight to the right item.
           </p>
@@ -121,10 +124,10 @@ export default function ItemsWhenToUse() {
 
         <Link
           href="/items"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-purple-300 transition hover:text-white"
+          className="inline-flex items-center gap-1.5 rounded-full bg-[#2B66F0] px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#1E54D6]"
         >
           Open full item shop
-          <ArrowRight size={15} />
+          <ArrowRight size={14} />
         </Link>
       </div>
 
@@ -132,8 +135,8 @@ export default function ItemsWhenToUse() {
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div className="relative w-full md:max-w-sm">
           <Search
-            size={18}
-            className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"
+            size={16}
+            className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#94A3B8]"
           />
           <input
             type="search"
@@ -141,7 +144,7 @@ export default function ItemsWhenToUse() {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search item or problem (e.g. healing, parry, stun)..."
-            className="w-full rounded-xl border border-white/10 bg-[#14141a] py-3 pl-11 pr-4 text-sm text-white outline-none transition placeholder:text-gray-500 focus:border-purple-500/60"
+            className="w-full rounded-full border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 pl-10 pr-4 text-sm text-[#0F172A] outline-none transition placeholder:text-[#94A3B8] focus:border-[#2B66F0] dark:border-slate-800 dark:bg-[#0B0F19] dark:text-white dark:placeholder:text-slate-500"
           />
         </div>
 
@@ -149,10 +152,10 @@ export default function ItemsWhenToUse() {
           <button
             type="button"
             onClick={() => setSlotFilter("all")}
-            className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${
+            className={`rounded-full px-4 py-2 text-xs font-bold transition ${
               slotFilter === "all"
-                ? "border-purple-400 bg-purple-500/20 text-purple-200"
-                : "border-white/10 bg-white/[0.03] text-gray-400 hover:border-white/25 hover:text-white"
+                ? "bg-[#2B66F0] text-white shadow-sm"
+                : "border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#2B66F0]/40 hover:text-[#0F172A] dark:border-slate-800 dark:bg-[#0B0F19] dark:text-slate-300 dark:hover:text-white"
             }`}
           >
             All Items ({groupedTips.length})
@@ -163,10 +166,10 @@ export default function ItemsWhenToUse() {
                 key={slot}
                 type="button"
                 onClick={() => setSlotFilter(slot)}
-                className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${
+                className={`rounded-full px-4 py-2 text-xs font-bold transition ${
                   slotFilter === slot
-                    ? "border-purple-400 bg-purple-500/20 text-purple-200"
-                    : "border-white/10 bg-white/[0.03] text-gray-400 hover:border-white/25 hover:text-white"
+                    ? "bg-[#2B66F0] text-white shadow-sm"
+                    : "border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#2B66F0]/40 hover:text-[#0F172A] dark:border-slate-800 dark:bg-[#0B0F19] dark:text-slate-300 dark:hover:text-white"
                 }`}
               >
                 {meta.label}
@@ -177,15 +180,15 @@ export default function ItemsWhenToUse() {
       </div>
 
       {filteredTips.length === 0 ? (
-        <p className="rounded-2xl border border-white/10 bg-[#141419] p-10 text-center text-gray-400">
+        <p className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-10 text-center text-sm text-[#64748B] dark:border-slate-800 dark:bg-[#0B0F19] dark:text-slate-400">
           No item guides matched your filter.
         </p>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {filteredTips.map(({ tip, names }) => (
             <article
               key={tip}
-              className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#141419] p-6 transition hover:border-purple-500/40"
+              className="flex flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 transition hover:border-[#2B66F0]/50 dark:border-slate-800 dark:bg-[#0B0F19]"
             >
               <div>
                 <div className="flex flex-wrap gap-2">
@@ -195,12 +198,12 @@ export default function ItemsWhenToUse() {
                     const badgeClass =
                       (item?.item_slot_type &&
                         slotMeta[item.item_slot_type].badgeClass) ||
-                      "border-white/15 bg-white/5 text-gray-200";
+                      "border-[#E2E8F0] bg-white text-[#334155] dark:border-slate-700 dark:bg-[#131A2A] dark:text-slate-200";
 
                     return (
                       <span
                         key={name}
-                        className={`inline-flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs font-semibold ${badgeClass}`}
+                        className={`inline-flex items-center gap-2 rounded-xl border px-2.5 py-1.5 text-xs font-bold ${badgeClass}`}
                       >
                         {icon && (
                           <img
@@ -209,7 +212,7 @@ export default function ItemsWhenToUse() {
                             loading="lazy"
                             width={20}
                             height={20}
-                            className="h-5 w-5 rounded object-contain"
+                            className="h-5 w-5 rounded bg-[#0F131D] object-contain"
                           />
                         )}
                         <span>{name}</span>
@@ -218,7 +221,9 @@ export default function ItemsWhenToUse() {
                   })}
                 </div>
 
-                <p className="mt-4 text-sm leading-7 text-gray-300">{tip}</p>
+                <p className="mt-4 text-sm leading-6 text-[#334155] dark:text-slate-300">
+                  {tip}
+                </p>
               </div>
             </article>
           ))}

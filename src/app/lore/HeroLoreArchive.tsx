@@ -147,63 +147,65 @@ export default function HeroLoreArchive() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="relative w-full lg:max-w-md">
-          <Search
-            size={18}
-            className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"
-          />
-          <input
-            type="search"
-            aria-label="Search hero lore"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search by hero name, faction clue, or keyword..."
-            className="w-full rounded-xl border border-white/10 bg-[#131318] py-3.5 pl-11 pr-4 text-sm text-white outline-none transition placeholder:text-gray-500 focus:border-purple-500/60"
-          />
-        </div>
+      <div className="rounded-3xl border border-[#E2E8F0] bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#131A2A]">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="relative w-full lg:max-w-md">
+            <Search
+              size={16}
+              className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#94A3B8]"
+            />
+            <input
+              type="search"
+              aria-label="Search hero lore"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search by hero name, faction clue, or keyword..."
+              className="w-full rounded-full border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 pl-10 pr-4 text-sm text-[#0F172A] outline-none transition placeholder:text-[#94A3B8] focus:border-[#2B66F0] dark:border-slate-800 dark:bg-[#0B0F19] dark:text-white dark:placeholder:text-slate-500"
+            />
+          </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setSelectedTag("all")}
-            className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
-              selectedTag === "all"
-                ? "border-purple-400 bg-purple-500/20 text-purple-200"
-                : "border-white/10 bg-white/[0.03] text-gray-400 hover:border-white/25 hover:text-white"
-            }`}
-          >
-            All Heroes
-          </button>
-          <button
-            type="button"
-            onClick={() => setSelectedTag("with-lore")}
-            className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
-              selectedTag === "with-lore"
-                ? "border-purple-400 bg-purple-500/20 text-purple-200"
-                : "border-white/10 bg-white/[0.03] text-gray-400 hover:border-white/25 hover:text-white"
-            }`}
-          >
-            Recorded Lore Only
-          </button>
-          {availableTags.map((tag) => (
+          <div className="flex flex-wrap items-center gap-2">
             <button
-              key={tag}
               type="button"
-              onClick={() => setSelectedTag(tag)}
-              className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
-                selectedTag === tag
-                  ? "border-purple-400 bg-purple-500/20 text-purple-200"
-                  : "border-white/10 bg-white/[0.03] text-gray-400 hover:border-white/25 hover:text-white"
+              onClick={() => setSelectedTag("all")}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                selectedTag === "all"
+                  ? "bg-[#2B66F0] text-white shadow-sm"
+                  : "border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#2B66F0]/40 hover:text-[#0F172A] dark:border-slate-800 dark:bg-[#0B0F19] dark:text-slate-300 dark:hover:text-white"
               }`}
             >
-              {tag}
+              All Heroes
             </button>
-          ))}
+            <button
+              type="button"
+              onClick={() => setSelectedTag("with-lore")}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                selectedTag === "with-lore"
+                  ? "bg-[#2B66F0] text-white shadow-sm"
+                  : "border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#2B66F0]/40 hover:text-[#0F172A] dark:border-slate-800 dark:bg-[#0B0F19] dark:text-slate-300 dark:hover:text-white"
+              }`}
+            >
+              Recorded Lore Only
+            </button>
+            {availableTags.map((tag) => (
+              <button
+                key={tag}
+                type="button"
+                onClick={() => setSelectedTag(tag)}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+                  selectedTag === tag
+                    ? "bg-[#2B66F0] text-white shadow-sm"
+                    : "border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#2B66F0]/40 hover:text-[#0F172A] dark:border-slate-800 dark:bg-[#0B0F19] dark:text-slate-300 dark:hover:text-white"
+                }`}
+              >
+                {tag}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
-      <p role="status" className="text-sm text-gray-400">
+      <p role="status" className="text-xs font-bold text-[#64748B] dark:text-slate-400">
         {status === "loading" && "Loading character dossiers from Deadlock Codex..."}
         {status === "error" && "Character lore dossiers could not be loaded right now."}
         {status === "ready" &&
@@ -219,26 +221,26 @@ export default function HeroLoreArchive() {
             setStatus("loading");
             setAttempt((prev) => prev + 1);
           }}
-          className="inline-flex items-center gap-2 rounded-lg bg-purple-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-purple-500"
+          className="inline-flex items-center gap-2 rounded-full bg-[#2B66F0] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#1E54D6]"
         >
-          <RefreshCw size={15} />
+          <RefreshCw size={14} />
           Retry loading dossiers
         </button>
       )}
 
       {status === "loading" && (
-        <div className="grid gap-4 md:grid-cols-2">
-          {Array.from({ length: 4 }).map((_, index) => (
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {Array.from({ length: 6 }).map((_, index) => (
             <div
               key={index}
-              className="h-52 animate-pulse rounded-2xl border border-white/10 bg-[#141419]"
+              className="h-52 animate-pulse rounded-3xl border border-[#E2E8F0] bg-white dark:border-slate-800 dark:bg-[#131A2A]"
             />
           ))}
         </div>
       )}
 
       {status === "ready" && filteredHeroes.length > 0 && (
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {filteredHeroes.map((hero) => {
             const paragraphs = sanitizeLoreText(hero.description?.lore);
             const fullText = paragraphs.join(" ");
@@ -250,11 +252,11 @@ export default function HeroLoreArchive() {
             return (
               <article
                 key={hero.id}
-                className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#141419] p-6 transition hover:border-purple-500/40"
+                className="flex flex-col justify-between rounded-3xl border border-[#E2E8F0] bg-white p-6 shadow-sm transition hover:border-[#2B66F0]/50 dark:border-slate-800 dark:bg-[#131A2A]"
               >
                 <div>
                   <div className="flex items-start gap-4">
-                    <div className="h-20 w-16 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-black">
+                    <div className="h-20 w-16 shrink-0 overflow-hidden rounded-2xl border border-[#E2E8F0] bg-[#0F131D] dark:border-slate-700">
                       {portrait ? (
                         <img
                           src={portrait}
@@ -263,17 +265,17 @@ export default function HeroLoreArchive() {
                           className="h-full w-full object-cover"
                         />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center text-gray-600">
+                        <div className="flex h-full w-full items-center justify-center text-slate-400">
                           <BookOpen size={20} />
                         </div>
                       )}
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-purple-400">
+                      <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#2B66F0] dark:text-[#60A5FA]">
                         {formatLabel(hero.hero_type)}
                       </p>
-                      <h3 className="mt-1 text-2xl font-black tracking-tight text-white">
+                      <h3 className="mt-1 text-2xl font-black tracking-tight text-[#0F172A] dark:text-white">
                         {hero.name}
                       </h3>
                       {hero.tags && hero.tags.length > 0 && (
@@ -281,7 +283,7 @@ export default function HeroLoreArchive() {
                           {hero.tags.slice(0, 4).map((tag) => (
                             <span
                               key={tag}
-                              className="rounded-full border border-purple-500/20 bg-purple-500/10 px-2.5 py-0.5 text-[11px] text-purple-300"
+                              className="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-[11px] font-bold text-[#2B66F0] dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-300"
                             >
                               {tag}
                             </span>
@@ -291,9 +293,9 @@ export default function HeroLoreArchive() {
                     </div>
                   </div>
 
-                  <div className="mt-5 border-t border-white/10 pt-4">
+                  <div className="mt-5 border-t border-[#E2E8F0] pt-4 dark:border-slate-800">
                     {paragraphs.length > 0 ? (
-                      <div className="space-y-3 text-sm leading-7 text-gray-300">
+                      <div className="space-y-3 text-sm leading-6 text-[#475569] dark:text-slate-300">
                         {isExpanded ? (
                           paragraphs.map((paragraph, index) => (
                             <p key={index}>{paragraph}</p>
@@ -307,7 +309,7 @@ export default function HeroLoreArchive() {
                         )}
                       </div>
                     ) : (
-                      <p className="text-sm italic leading-7 text-gray-500">
+                      <p className="text-sm italic leading-6 text-[#64748B] dark:text-slate-400">
                         Official dossier still sealed by the Baxter Society. Open
                         the hero page to inspect full attributes and item data.
                       </p>
@@ -315,24 +317,24 @@ export default function HeroLoreArchive() {
                   </div>
                 </div>
 
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/5 pt-4">
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E8F0] pt-4 dark:border-slate-800">
                   {isLong ? (
                     <button
                       type="button"
                       onClick={() => toggleExpanded(hero.id)}
-                      className="text-xs font-semibold uppercase tracking-wider text-purple-300 transition hover:text-purple-200"
+                      className="text-xs font-extrabold uppercase tracking-wider text-[#2B66F0] transition hover:underline dark:text-[#60A5FA]"
                     >
                       {isExpanded ? "Collapse dossier" : "Read full dossier"}
                     </button>
                   ) : (
-                    <span className="text-xs text-gray-600">
+                    <span className="text-xs font-semibold text-[#94A3B8] dark:text-slate-500">
                       Dossier #{hero.id}
                     </span>
                   )}
 
                   <Link
                     href={`/heroes/${hero.id}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-purple-300 transition hover:text-white"
+                    className="inline-flex items-center gap-1.5 text-sm font-bold text-[#2B66F0] transition hover:underline dark:text-[#60A5FA]"
                   >
                     Hero profile
                     <ArrowUpRight size={15} />
